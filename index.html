@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>urban_hoh | 이호선 포트폴리오</title>
+<meta name="description" content="사람들의 삶을 담는, 지속가능한 도시를 공부하는 학부생 도시연구가 이호선의 포트폴리오">
+<style>
+:root{
+  --blue1:#4FC3F7; --blue2:#1565C0; --deep:#1644D6; --pale:#B5C7F9;
+  --ink:#14213d; --muted:#5b6b82; --line:#e3eaf6; --red:#e53935;
+  --grad:linear-gradient(135deg,var(--blue1),var(--blue2));
+  --grad2:linear-gradient(90deg,var(--deep),var(--pale));
+  --radius:20px; --shadow:0 10px 30px rgba(21,101,192,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-style:italic;font-size:22px;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:6px}
+.navlinks a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted);transition:.2s}
+.navlinks a:hover,.navlinks a.active{background:var(--grad);color:#fff}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--blue2)}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--blue1) 0%,var(--blue2) 55%,var(--deep) 100%);color:#fff;padding:84px 0 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -55% auto;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(181,199,249,.55),transparent 65%)}
+.hero .wrap{position:relative;z-index:1;text-align:center}
+.eyebrow{letter-spacing:.35em;font-size:13px;font-weight:700;opacity:.9}
+.hero h1{font-size:clamp(44px,8vw,84px);font-style:italic;line-height:1.05;margin:14px 0 8px}
+.hero .sub{font-size:clamp(16px,2.6vw,21px);opacity:.95}
+.hero .tag{max-width:760px;margin:26px auto 0;font-size:clamp(17px,2.8vw,23px);font-weight:600}
+.hero .tag .b{color:#dff3ff;text-decoration:underline;text-underline-offset:5px}
+.hero .tag .r{color:#ffd9d6}
+.btnrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:16px;font-weight:800;font-size:17px;color:#fff;background:var(--grad2);box-shadow:0 12px 26px rgba(22,68,214,.35);transition:transform .2s,box-shadow .2s}
+.gbtn:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(22,68,214,.45)}
+.gbtn.ghost{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.75);box-shadow:none}
+.gbtn .arr{transition:transform .2s}.gbtn:hover .arr{transform:translateX(4px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:48px auto 0}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:18px 8px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:13px;opacity:.92}
+/* sections */
+section{padding:84px 0}
+section.alt{background:linear-gradient(180deg,#f4f8ff,#fff)}
+.kicker{color:var(--blue2);font-weight:800;letter-spacing:.25em;font-size:13px;text-align:center}
+h2.title{text-align:center;font-size:clamp(30px,5vw,44px);margin:8px 0 12px}
+.title .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+/* introduce */
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
+.profile{padding:34px}
+.avatar{width:92px;height:92px;border-radius:28px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px;font-weight:800;font-style:italic;margin-bottom:18px}
+.profile h3{font-size:30px}.profile h3 small{color:var(--muted);font-size:16px;font-weight:600}
+.role{color:var(--blue2);font-weight:700;margin:4px 0 16px}
+.quote{border-left:5px solid var(--blue1);background:#f0f7ff;border-radius:0 14px 14px 0;padding:16px 20px;margin:20px 0}
+.quote b{font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.chip{padding:7px 15px;border-radius:999px;background:#eaf3ff;color:var(--blue2);font-weight:700;font-size:14px;border:1px solid #cfe4ff}
+.chip.tool{background:#fff;color:var(--ink);border-color:var(--line)}
+h4.mini{font-size:15px;letter-spacing:.12em;color:var(--muted);margin:24px 0 4px}
+.resume{padding:30px;background:linear-gradient(160deg,#0f2a5c,#1565C0);color:#fff;border:0}
+.resume h3{font-size:22px;margin-bottom:18px}
+.resume dl{display:grid;grid-template-columns:86px 1fr;gap:12px 14px;font-size:15px}
+.resume dt{opacity:.75;font-weight:700}.resume dd{word-break:break-all}
+.resume a{text-decoration:underline;text-underline-offset:3px}
+.resume .gbtn{margin-top:26px;width:100%;justify-content:center;background:#fff;color:var(--deep)}
+/* timeline */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.tl{padding:30px}
+.tl h3{font-size:21px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.tl h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--grad)}
+.tl ul{list-style:none;position:relative;padding-left:22px}
+.tl ul::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue1),var(--pale))}
+.tl li{position:relative;padding:0 0 18px}
+.tl li::before{content:"";position:absolute;left:-22px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue2)}
+.tl .date{font-size:13px;font-weight:800;color:var(--blue2);letter-spacing:.04em}
+.tl .what{font-weight:600}
+/* featured map */
+.feature{margin-top:26px;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr}
+.feature .art{min-height:300px;background:linear-gradient(135deg,var(--deep),var(--blue1));position:relative;display:flex;align-items:center;justify-content:center;color:#fff;padding:36px;text-align:center}
+.feature .art .pin{font-size:15px;font-weight:800;letter-spacing:.3em;opacity:.9}
+.feature .art h3{font-size:44px;font-style:italic;margin:10px 0}
+.feature .body{padding:36px}
+.feature .body p{color:var(--muted);margin:12px 0 20px}
+.mapstats{display:flex;gap:22px;margin-bottom:24px}
+.mapstats b{display:block;font-size:26px;color:var(--blue2)}
+.mapstats span{font-size:13px;color:var(--muted)}
+/* projects */
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.tab{padding:11px 22px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:15px;cursor:pointer;color:var(--muted);transition:.2s;font-family:inherit}
+.tab:hover{border-color:var(--blue1);color:var(--blue2)}
+.tab.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(21,101,192,.3)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pcard{overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(21,101,192,.22)}
+.thumb{height:170px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 10px,transparent 10px 20px)}
+.thumb svg{width:74px;height:74px;position:relative;z-index:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.thumb .num{position:absolute;left:16px;top:12px;z-index:1;font-weight:800;font-style:italic;opacity:.9}
+.t1{background:linear-gradient(135deg,#4FC3F7,#1565C0)}.t2{background:linear-gradient(135deg,#1644D6,#4FC3F7)}
+.t3{background:linear-gradient(135deg,#26a69a,#1565C0)}.t4{background:linear-gradient(135deg,#7e57c2,#1644D6)}
+.t5{background:linear-gradient(135deg,#42a5f5,#283593)}.t6{background:linear-gradient(135deg,#29b6f6,#00695c)}
+.pbody{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue2)}
+.pbody h3{font-size:18px;line-height:1.45}
+.pbody p{color:var(--muted);font-size:14.5px;flex:1}
+.hide{display:none!important}
+/* contacts */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ccard{border-radius:var(--radius);padding:34px 26px;color:#fff;text-align:center;transition:transform .25s,box-shadow .25s;box-shadow:var(--shadow)}
+.ccard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(21,101,192,.35)}
+.ccard svg{width:52px;height:52px;margin:0 auto 16px}
+.ccard h3{font-size:21px}.ccard p{opacity:.92;font-size:15px;word-break:break-all}
+.c1{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
+.c2{background:var(--grad2)}
+.c3{background:linear-gradient(135deg,#0a66c2,#1644D6)}
+/* footer / sitemap */
+footer{background:#0d1b3e;color:#c9d8f5;padding:56px 0 34px}
+.sitemap{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-bottom:40px}
+.sitemap h4{color:#fff;margin-bottom:14px;font-size:16px}
+.sitemap a{display:block;padding:5px 0;opacity:.85;transition:.2s}
+.sitemap a:hover{opacity:1;color:#fff;transform:translateX(3px)}
+.copy{border-top:1px solid rgba(255,255,255,.15);padding-top:22px;text-align:center;font-size:14px;opacity:.8}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .intro-grid,.cols,.feature{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .sitemap{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .burger{display:block}
+  .navlinks{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:14px 22px;border-bottom:1px solid var(--line)}
+  .navlinks.open{display:flex}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav>
+    <a class="logo" href="#home">urban_hoh</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기">☰</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#introduce">Introduce</a>
+      <a href="#projects">Projects</a>
+      <a href="#contacts">Contacts</a>
+    </div>
+  </nav></div>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+  <div class="wrap">
+    <div class="eyebrow">URBAN RESEARCH PORTFOLIO</div>
+    <h1>urban_hoh</h1>
+    <p class="sub">이호선 · HoSeon Lee — 학부생 도시연구가</p>
+    <p class="tag">안녕하세요! 사람들의 삶을 담는, <span class="b">"지속가능한 도시"</span>를 공부하는 학부생 도시연구가 <span class="r">이호선</span>입니다.</p>
+    <div class="btnrow">
+      <a class="gbtn" href="#introduce">소개 보기 <span class="arr">→</span></a>
+      <a class="gbtn ghost" href="#projects">프로젝트 바로가기 <span class="arr">→</span></a>
+      <a class="gbtn ghost" href="#contacts">문의하기 <span class="arr">→</span></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="6">0</b><span>수상 경력</span></div>
+      <div class="stat"><b data-count="13">0</b><span>프로젝트 · 활동 기록</span></div>
+      <div class="stat"><b data-count="62">0</b><span>도시답사 장소 (지도)</span></div>
+      <div class="stat"><b data-count="121">0</b><span>답사 기록 (지도)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- INTRODUCE -->
+<section id="introduce">
+  <div class="wrap">
+    <div class="kicker">INTRODUCE</div>
+    <h2 class="title">도시를 읽고, <span class="hl">사람의 삶</span>을 담다</h2>
+    <p class="lead">도시의 지속가능한 발전이 사람들의 삶의 질 향상과 직결된다고 믿으며, 도시를 분석하고 탐구하는 일에 열정을 쏟고 있습니다.</p>
+
+    <div class="intro-grid">
+      <div class="card profile reveal">
+        <div class="avatar">호</div>
+        <h3>이호선 <small>HoSeon Lee</small></h3>
+        <p class="role">학부생 도시연구가 · 건국대학교 공과대학 사회환경공학부</p>
+        <div class="quote">
+          <b>"사람들의 삶을 담는, 지속가능한 도시"</b>
+          <p>도시의 지속가능한 발전이 사람들의 삶의 질 향상과 직결된다고 믿으며, 도시를 분석하고 탐구하는 일에 열정을 쏟고 있습니다. 현장을 직접 걷는 도시답사와 GIS 기반 공간 분석을 오가며, 데이터와 현장의 감각을 함께 기록합니다.</p>
+        </div>
+        <h4 class="mini">관심분야</h4>
+        <div class="chips">
+          <span class="chip">도시의 지속가능한 발전</span>
+          <span class="chip">도시재생</span>
+          <span class="chip">도시계획</span>
+          <span class="chip">공간정보 (GIS)</span>
+        </div>
+        <h4 class="mini">사용툴</h4>
+        <div class="chips">
+          <span class="chip tool">QGIS</span><span class="chip tool">AutoCAD</span>
+          <span class="chip tool">SketchUp</span><span class="chip tool">Python</span>
+          <span class="chip tool">PowerPoint</span><span class="chip tool">Excel</span>
+          <span class="chip tool">Notion</span>
+        </div>
+      </div>
+
+      <div class="card resume reveal">
+        <h3>RESUME</h3>
+        <dl>
+          <dt>이름</dt><dd>이호선 (HoSeon Lee)</dd>
+          <dt>소속</dt><dd>건국대학교 공과대학 사회환경공학부 (2024.03.–)</dd>
+          <dt>분야</dt><dd>도시계획 · 도시재생 · 공간정보(GIS)</dd>
+          <dt>Email</dt><dd><a href="mailto:hoho05@konkuk.ac.kr">hoho05@konkuk.ac.kr</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/urban_hoh" target="_blank" rel="noopener">@urban_hoh</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/" target="_blank" rel="noopener">HoSeon Lee</a></dd>
+        </dl>
+        <a class="gbtn" href="#contacts">연락하기 <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="card tl reveal">
+        <h3><span class="dot"></span>수상 경력</h3>
+        <ul>
+          <li><div class="date">2025.11.12.</div><div class="what">제1회 건국대학교 사회환경공학부 학술제 최우수상</div></li>
+          <li><div class="date">2025.09.29.</div><div class="what">2025년 제2회 국립공원 탄소중립 숏폼 공모전 장려상</div></li>
+          <li><div class="date">2025.05.29.</div><div class="what">제31회 건국대학교 공과대학 학술제 장려상</div></li>
+          <li><div class="date">2024.10.02.</div><div class="what">2024년 제1회 국립공원 탄소중립 숏폼 공모전 대상</div></li>
+          <li><div class="date">2024.08.29.</div><div class="what">2024 KU 창업 아이디어 해커톤 '도전학기' 장려상</div></li>
+          <li><div class="date">2024.08.23.</div><div class="what">2024 KU AI 아이디어톤 장려상</div></li>
+        </ul>
+      </div>
+      <div class="card tl reveal">
+        <h3><span class="dot"></span>활동 이력</h3>
+        <ul>
+          <li><div class="date">2026.01.–</div><div class="what">도시계획학회</div></li>
+          <li><div class="date">2026.01.–2026.02.</div><div class="what">제1회 KU 도시정책 워크숍</div></li>
+          <li><div class="date">2025.08.20.</div><div class="what">광진구 도시재생 탐방</div></li>
+          <li><div class="date">2025.01.–2026.01.</div><div class="what">사회환경공학부 학생회 임원 — 기획부장</div></li>
+          <li><div class="date">2024.09.–2024.12.</div><div class="what">건국대학교 창업동아리 '도전학기'</div></li>
+          <li><div class="date">2024.08.28.–2024.08.29.</div><div class="what">2024 KU 창업 아이디어 해커톤</div></li>
+          <li><div class="date">2024.08.22.–2024.08.23.</div><div class="what">2024 KU AI 아이디어톤</div></li>
+          <li><div class="date">2022.09.14.</div><div class="what">환경공학탐구대회 '지구지킴이'</div></li>
+          <li><div class="date">2022.06.10.</div><div class="what">지리탐구대회 '여행지 추천하기'</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Featured: urban_hoh map -->
+    <div class="card feature reveal">
+      <div class="art">
+        <div>
+          <div class="pin">FEATURED PROJECT</div>
+          <h3>urban_hoh map</h3>
+          <p>도시·공간 답사 기록 지도</p>
+        </div>
+      </div>
+      <div class="body">
+        <span class="cat">WEB MAP · 도시답사 아카이브</span>
+        <h3 style="font-size:24px;margin-top:6px">걸어서 기록한 도시, 지도로 다시 읽기</h3>
+        <p>인스타그램 @urban_hoh에 쌓아온 도시답사 기록을 웹지도로 옮겼습니다. 신도시, 교통•역세권 개발, 수변도시, 스마트시티•Urban AI, 도시정비•재생, 도시역사•문화 등 카테고리별로 답사 장소를 탐색하고, 각 기록에서 원 게시글로 바로 이동할 수 있습니다.</p>
+        <div class="mapstats">
+          <div><b>62</b><span>답사 장소</span></div>
+          <div><b>121</b><span>답사 기록</span></div>
+          <div><b>8</b><span>카테고리</span></div>
+        </div>
+        <a class="gbtn" href="https://urban-hoh.github.io/urban-hoh-map/" target="_blank" rel="noopener">지도 열기 <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="kicker">PROJECTS</div>
+    <h2 class="title">프로젝트 <span class="hl">아카이브</span></h2>
+    <p class="lead">공모전·설계 프로젝트부터 세미나, 연구 인사이트까지 — 도시를 향한 질문들을 기록한 작업들입니다.</p>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-f="all">전체</button>
+      <button class="tab" data-f="action">Action &amp; Design</button>
+      <button class="tab" data-f="seminar">Seminar</button>
+      <button class="tab" data-f="insight">Publication &amp; Insight</button>
+    </div>
+    <div class="grid" id="pgrid"></div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="wrap">
+    <div class="kicker">CONTACTS</div>
+    <h2 class="title">함께 <span class="hl">도시를 이야기</span>해요</h2>
+    <p class="lead">도시계획, 도시재생, GIS, 도시답사에 관한 이야기라면 언제든 환영합니다.</p>
+    <div class="contact-grid">
+      <a class="ccard c1 reveal" href="https://www.instagram.com/urban_hoh" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg>
+        <h3>Instagram</h3><p>@urban_hoh<br>도시·공간 연구노트</p>
+      </a>
+      <a class="ccard c2 reveal" href="mailto:hoho05@konkuk.ac.kr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+        <h3>Email</h3><p>hoho05@konkuk.ac.kr</p>
+      </a>
+      <a class="ccard c3 reveal" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2zM8.2 8h4.4v1.9h.1c.6-1.2 2.1-2.4 4.4-2.4 4.7 0 5.6 3.1 5.6 7.1V22h-4.6v-6.5c0-1.6 0-3.6-2.2-3.6s-2.6 1.7-2.6 3.5V22H8.2z"/></svg>
+        <h3>LinkedIn</h3><p>HoSeon Lee</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sitemap">
+      <div>
+        <h4>urban_hoh</h4>
+        <a href="#home">Home</a><a href="#introduce">Introduce</a>
+        <a href="#projects">Projects</a><a href="#contacts">Contacts</a>
+      </div>
+      <div>
+        <h4>Projects</h4>
+        <a href="#projects" data-goto="action">Action &amp; Design</a>
+        <a href="#projects" data-goto="seminar">Seminar</a>
+        <a href="#projects" data-goto="insight">Publication &amp; Insight</a>
+      </div>
+      <div>
+        <h4>Featured</h4>
+        <a href="https://urban-hoh.github.io/urban-hoh-map/" target="_blank" rel="noopener">urban_hoh map</a>
+        <a href="https://www.instagram.com/urban_hoh" target="_blank" rel="noopener">Instagram @urban_hoh</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hoho05@konkuk.ac.kr">hoho05@konkuk.ac.kr</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 이호선 (HoSeon Lee) · urban_hoh — 사람들의 삶을 담는, 지속가능한 도시</div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var ICONS = {
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  cross:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 20L10 4M20 20L14 4M7.5 15h9M9 10h6"/></svg>',
+  leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M5 19C5 10 12 4 20 4c0 8-6 15-15 15z"/><path d="M5 19C8 14 12 10 17 7"/></svg>',
+  kick:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="6" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M6 18h8l3-11h3"/></svg>',
+  idea:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg>',
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+  talk:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg>',
+  walk:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="13" cy="4.5" r="2"/><path d="M13 8l-3 5 2.5 3L11 21M10 13l-3.5 2M12.5 16l3 2 1 3.5M13 8l3 2.5 2.5.5"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 19a1 1 0 0 1 1-1h13"/></svg>',
+  city:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 21V8h7v13M11 21V4h9v17M2 21h20"/><path d="M7 12h1M7 16h1M15 8h1M15 12h1M15 16h1"/></svg>'
+};
+var PROJECTS = [
+ {c:"action",icon:"map",t:"t1",title:"스마트시티 도로 정보를 활용한 주정차 가능구역 분석과 디지털 정밀지도 구축",desc:"스마트시티 도로 정보를 GIS로 분석해 주정차 가능구역을 도출하고, 디지털 정밀지도로 구축한 공간정보 프로젝트."},
+ {c:"action",icon:"cross",t:"t2",title:"어린이 보호구역 내 보행 안전성 강화를 위한 스마트 횡단보도 설계",desc:"어린이 보호구역의 보행 환경을 진단하고, 안전성을 높이는 스마트 횡단보도를 설계한 프로젝트."},
+ {c:"action",icon:"leaf",t:"t3",title:"2025년 제2회 국립공원 탄소중립 숏폼 공모전",desc:"국립공원 탄소중립을 주제로 한 숏폼 콘텐츠 공모전 출품작. 장려상 수상 (2025.09.29.)."},
+ {c:"action",icon:"kick",t:"t4",title:"도시 내 무단방치 전동킥보드 문제 해결을 위한 스마트 주차존 설계",desc:"무단방치 전동킥보드로 인한 보행 불편을 줄이기 위한 스마트 주차존 설계 제안."},
+ {c:"action",icon:"leaf",t:"t6",title:"2024년 제1회 국립공원 탄소중립 숏폼 공모전",desc:"탄소중립 실천을 담은 숏폼 콘텐츠로 대상 수상 (2024.10.02.)."},
+ {c:"action",icon:"idea",t:"t5",title:"2024 KU 창업 아이디어 해커톤 '도전학기'",desc:"창업 아이디어를 구체화한 해커톤 프로젝트. 장려상 수상 (2024.08.29.)."},
+ {c:"action",icon:"ai",t:"t2",title:"2024 KU AI 아이디어톤",desc:"AI를 활용한 문제 해결 아이디어를 제안한 아이디어톤. 장려상 수상 (2024.08.23.)."},
+ {c:"action",icon:"globe",t:"t3",title:"환경공학탐구대회 '지구지킴이'",desc:"환경 문제를 탐구하고 실천 방안을 제안한 환경공학탐구대회 프로젝트 (2022.09.14.)."},
+ {c:"seminar",icon:"talk",t:"t1",title:"제1회 KU 도시정책 워크숍",desc:"도시정책을 주제로 한 워크숍 참여 및 토론 (2026.01.–2026.02.)."},
+ {c:"seminar",icon:"walk",t:"t6",title:"광진구 도시재생 탐방",desc:"광진구 도시재생 현장을 직접 걸으며 살펴본 탐방 기록 (2025.08.20.)."},
+ {c:"seminar",icon:"map",t:"t5",title:"지리탐구대회 '여행지 추천하기'",desc:"지리적 관점에서 여행지를 분석·추천한 지리탐구대회 프로젝트 (2022.06.10.)."},
+ {c:"insight",icon:"city",t:"t4",title:"도시재생과 지속가능한 발전에 대한 고찰",desc:"도시재생이 지속가능한 발전과 어떻게 연결되는지 정리한 연구·인사이트 기록."},
+ {c:"insight",icon:"book",t:"t1",title:"GIS / 공간정보 스터디 자료",desc:"QGIS와 공간정보 분석을 공부하며 정리한 스터디 자료 아카이브."}
+];
+var CATNAME = {action:"ACTION & DESIGN", seminar:"SEMINAR", insight:"PUBLICATION & INSIGHT"};
+var grid = document.getElementById("pgrid");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function render(filter){
+  grid.innerHTML = PROJECTS.map(function(p,i){
+    var show = filter==="all" || p.c===filter;
+    return '<article class="card pcard'+(show?"":" hide")+'">'
+      + '<div class="thumb '+p.t+'"><span class="num">'+String(i+1).padStart(2,"0")+'</span>'+ICONS[p.icon]+'</div>'
+      + '<div class="pbody"><span class="cat">'+CATNAME[p.c]+'</span>'
+      + '<h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p></div></article>';
+  }).join("");
+}
+render("all");
+function setFilter(f){
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.f===f);});
+  render(f);
+}
+document.getElementById("tabs").addEventListener("click",function(e){
+  if(e.target.classList.contains("tab")) setFilter(e.target.dataset.f);
+});
+document.querySelectorAll("[data-goto]").forEach(function(a){
+  a.addEventListener("click",function(){ setFilter(a.dataset.goto); });
+});
+/* mobile nav */
+var burger=document.getElementById("burger"), navlinks=document.getElementById("navlinks");
+burger.addEventListener("click",function(){ navlinks.classList.toggle("open"); });
+navlinks.addEventListener("click",function(){ navlinks.classList.remove("open"); });
+/* scrollspy */
+var secs=["home","introduce","projects","contacts"];
+window.addEventListener("scroll",function(){
+  var y=window.scrollY+140, cur="home";
+  secs.forEach(function(id){ var el=document.getElementById(id); if(el && el.offsetTop<=y) cur=id; });
+  navlinks.querySelectorAll("a").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("href")==="#"+cur);
+  });
+},{passive:true});
+/* count-up stats */
+document.querySelectorAll("[data-count]").forEach(function(el){
+  var target=+el.dataset.count, start=null;
+  function step(ts){
+    if(!start) start=ts;
+    var p=Math.min((ts-start)/1200,1);
+    el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+});
+/* reveal on scroll */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
