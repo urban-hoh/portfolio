@@ -426,6 +426,13 @@ section,.hero{scroll-margin-top:64px}
   .profile-info .role span:last-child{font-size:13px}
   .profile-info h3{font-size:28px}
 }
+/* profile values (moved into profile card) */
+.profile-values{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.profile-values .subhead{font-size:22px;margin:0 0 12px}
+.profile-values-intro{color:var(--muted);margin:0 0 16px;line-height:1.65;word-break:keep-all}
+.profile-values .values{gap:12px}
+.profile-values .vcard{padding:18px 20px;font-size:15px;line-height:1.5;box-shadow:none;word-break:keep-all}
+@media(max-width:1100px){.profile-values .values{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -481,11 +488,16 @@ section,.hero{scroll-margin-top:64px}
             <p class="role"><span data-edit-id="introduce-10">학부생 도시연구가</span><span data-edit-id="introduce-201">건국대학교 공과대학 사회환경공학부 (에코스마트시티융합전공)</span></p>
           </div>
         </div>
-        <dl class="profile-meta">
-          <div><dt data-edit-id="introduce-15">Email</dt><dd><a href="mailto:hoho05@konkuk.ac.kr" data-edit-id="introduce-16">hoho05@konkuk.ac.kr</a></dd></div>
-          <div><dt data-edit-id="introduce-17">Instagram</dt><dd><a href="https://www.instagram.com/urban_hoh" target="_blank" rel="noopener" data-edit-id="introduce-18">@urban_hoh</a></dd></div>
-          <div><dt data-edit-id="introduce-19">소속</dt><dd data-edit-id="introduce-20">건국대학교 사회환경공학부</dd></div>
-        </dl>
+        <div class="profile-values">
+          <h4 class="subhead" data-edit-id="introduce-146">Values</h4>
+          <p class="profile-values-intro" data-edit-id="introduce-207">아래 네 가지 가치관을 바탕으로, 시민들이 이동하고 모이는 신도시의 지속가능한 발전 방향을 그리는 도시전문가로 성장하고 있습니다.</p>
+          <div class="values">
+            <div class="card vcard" data-edit-id="introduce-148">국경을 넘어 도시를 바라보는 글로벌 관찰자</div>
+            <div class="card vcard" data-edit-id="introduce-149">도시를 다학제적으로 해석하는 융합적 분석가</div>
+            <div class="card vcard" data-edit-id="introduce-150">이론을 현장에서 찾고 실행으로 완성하는 실무형 실천가</div>
+            <div class="card vcard" data-edit-id="introduce-151">공공성과 정의를 실현하는 주도적 소통 중심의 균형적 리더</div>
+          </div>
+        </div>
 </div>
 
       <div class="card resume reveal">
@@ -567,14 +579,6 @@ section,.hero{scroll-margin-top:64px}
       </div>
     </div>
 
-    <h3 class="subhead" data-edit-id="introduce-146">Values</h3>
-    <p style="color:var(--muted);margin-bottom:18px" data-edit-id="introduce-147">아래 네 가지 가치관을 바탕으로 "TOD를 적용한 신도시의 지속가능한 발전 방향"을 그리는 도시전문가로 성장하고 있습니다.</p>
-    <div class="values">
-      <div class="card vcard reveal" data-edit-id="introduce-148">국경을 넘어 도시를 바라보는 글로벌 관찰자</div>
-      <div class="card vcard reveal" data-edit-id="introduce-149">도시를 다학제적으로 해석하는 융합적 분석가</div>
-      <div class="card vcard reveal" data-edit-id="introduce-150">이론을 현장에서 찾고 실행으로 완성하는 실무형 실천가</div>
-      <div class="card vcard reveal" data-edit-id="introduce-151">공공성과 정의를 실현하는 주도적 소통 중심의 균형적 리더</div>
-    </div>
 
     <!-- Featured: urban_hoh map -->
     <div class="card feature reveal">
