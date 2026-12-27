@@ -246,10 +246,9 @@
   "projects-59": "2025.07.29. – 2025.08.01. (4일)",
   "projects-60": "2025 EcoFlow Japan (Osaka)",
   "projects-61": "건국대학교 에코업혁신융합대학 / Sewage Works 2025",
-  "contacts-1": "CONTACTS",
   "contacts-2": "Contacts",
-  "contacts-3": "안녕하세요. 아래 버튼을 누르면 해당 페이지로 연결됩니다. 의견 공유, 소통, 협업, 피드백 등을 위한 연락을 언제나 환영합니다!",
-  "contacts-4": "Hello. Click the buttons below for contact. I'll be waiting for your contact!",
+  "contacts-3": "안녕하세요. 아래 버튼을 누르면 해당 페이지로 연결됩니다.",
+  "contacts-4": "Hello. Click the buttons below for contact.",
   "contacts-5": "Instagram",
   "contacts-6": "@urban_hoh",
   "contacts-7": "도시·공간 연구노트",
@@ -413,5 +412,7 @@
   "introduce-241": "일일 명예 성남시장 (Honorary Mayor of Seongnam City for a day)",
   "introduce-242": "부기장 (Vice Leader)",
   "introduce-243": "일반기자 (Reporter)",
-  "introduce-244": "MATLAB"
+  "introduce-244": "MATLAB",
+  "contacts-15": "의견 공유, 소통, 협업, 피드백 등을 위한 연락을 언제나 환영합니다!",
+  "contacts-16": "I'll be waiting for your contact!"
 }
