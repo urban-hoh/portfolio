@@ -478,6 +478,27 @@ section,.hero{scroll-margin-top:64px}
   .profile-resume .resumelink{flex:none}
   .profile-resume .gbtn{flex:none;width:100%}
 }
+
+/* project cards: compact 2-column grid, uncropped thumbnails (user-directed) */
+#pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin-left:auto;margin-right:auto}
+.pcard .thumb{height:auto;aspect-ratio:4/3}
+.pcard .thumb:has(img.pimg){background:#eef4fc}
+.pcard .thumb img.pimg{object-fit:contain;object-position:center}
+.pcard .thumb svg{width:56px;height:56px}
+.pbody{padding:16px 18px 18px;gap:6px}
+.pbody .cat{font-size:11px;min-height:0}
+.pbody h3{font-size:16.5px;min-height:0;-webkit-line-clamp:3}
+.pcard .award{font-size:13px;line-height:1.45;word-break:keep-all}
+.pcard .more{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:800;color:var(--blue2)}
+@media(max-width:640px){
+  #pgrid{gap:12px}
+  .pbody{padding:12px 13px 14px;gap:5px}
+  .pbody .cat{font-size:10px;letter-spacing:.08em}
+  .pbody h3{font-size:14.5px;line-height:1.4}
+  .pcard .award{font-size:12px}
+  .pcard .more{font-size:12.5px}
+  .thumb .num{left:8px;top:8px;font-size:11.5px;padding:1px 7px}
+}
 </style>
 </head>
 <body>
@@ -1000,12 +1021,10 @@ function render(filter){
   grid.innerHTML = PROJECTS.map(function(p,i){
     var show = filter==="all" || p.c===filter;
     return '<article class="card pcard'+(show?"":" hide")+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(p.title)+' 상세 보기">'
-      + '<div class="thumb '+p.t+'">'+(p.img?'<img class="pimg" src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"'+(p.c==="insight"?' style="object-position:center top"':'')+'>':ICONS[p.icon])+'<span class="num">'+String(i+1).padStart(2,"0")+'</span></div>'
+      + '<div class="thumb '+p.t+'">'+(p.img?'<img class="pimg" src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy">':ICONS[p.icon])+'<span class="num">'+String(i+1).padStart(2,"0")+'</span></div>'
       + '<div class="pbody"><span class="cat">'+CATNAME[p.c]+'</span>'
       + '<h3>'+esc(p.title)+'</h3>'
       + (p.award?'<div class="award">'+esc(p.award)+'</div>':'')
-      + (p.tags&&p.tags.length?'<div class="tags">'+tagChips(p)+'</div>':'')
-      + '<p>'+esc(p.desc)+'</p>'
       + '<span class="more">'+esc(UI.more)+'</span></div></article>';
   }).join("");
 }
