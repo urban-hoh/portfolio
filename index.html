@@ -56,6 +56,7 @@ section.alt{background:linear-gradient(180deg,#f4f8ff,#fff)}
 h2.title{text-align:center;font-size:clamp(30px,5vw,44px);margin:8px 0 12px}
 .title .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 44px}
+.lead .green-grad{font-weight:800;background:linear-gradient(135deg,#16a34a,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 /* introduce */
 .intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
@@ -405,14 +406,15 @@ section,.hero{scroll-margin-top:64px}
 .profile-head{display:flex;gap:24px;align-items:center}
 .profile-head .mono{flex:0 0 auto;width:210px;height:auto;aspect-ratio:4/5;margin:0;border-radius:20px;box-shadow:none;border:1px solid var(--line);background-color:#fff}
 .profile-info{flex:1 1 auto;min-width:0}
-.profile-info h3{font-size:34px;line-height:1.25;word-break:keep-all}
-.profile-info .role{margin:6px 0 0;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.profile-info h3{font-size:37px;line-height:1.25;word-break:keep-all}
+.profile-info .role{margin:6px 0 0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .profile-info .role span{display:block}
-.profile-info .role .role-sep{width:28px;height:3px;border-radius:2px;background:#00B0F0;margin:7px 0}
+.profile-info .role span:first-child{font-size:16px;font-weight:800;color:var(--ink)}
+.profile-info .role span:last-child{font-size:14px;font-weight:600;color:var(--muted);margin-top:4px}
 @media(max-width:640px){
   .profile-head{gap:16px}
   .profile-head .mono{width:150px;border-radius:16px}
-  .profile-info h3{font-size:27px}
+  .profile-info h3{font-size:30px}
   .profile-info h3 small{font-size:14px}
   .profile-info .role{font-size:14.5px}
 }
@@ -420,7 +422,9 @@ section,.hero{scroll-margin-top:64px}
   .profile-head{gap:13px}
   .profile-head .mono{width:132px}
   .profile-info .role{font-size:13.5px}
-  .profile-info h3{font-size:25px}
+  .profile-info .role span:first-child{font-size:15px}
+  .profile-info .role span:last-child{font-size:13px}
+  .profile-info h3{font-size:28px}
 }
 </style>
 </head>
@@ -465,8 +469,8 @@ section,.hero{scroll-margin-top:64px}
 <section id="introduce">
   <div class="wrap">
     <div class="kicker" data-edit-id="introduce-1">INTRODUCE</div>
-    <h2 class="title"><span data-edit-id="introduce-2">도시를 </span><span class="hl" data-edit-id="introduce-202">읽고</span><span data-edit-id="introduce-203">, </span><span class="hl" data-edit-id="introduce-3">사람과 공간</span><span data-edit-id="introduce-4">을 </span><span class="hl" data-edit-id="introduce-204">잇다</span></h2>
-    <p class="lead" data-edit-id="introduce-5">도시를 직접 걸으며 공간의 맥락을 분석하고, 사람과 사람, 사람과 공간을 어떻게 연결할지 고민합니다. 소통이 끊이지 않는 지속가능한 도시를 탐구하고 만드는 일에 열정을 쏟고 있습니다.</p>
+    <h2 class="title"><span data-edit-id="introduce-2">도시를 </span><span class="hl" data-edit-id="introduce-202">읽고</span><span data-edit-id="introduce-203">, </span><span data-edit-id="introduce-3">사람과 공간</span><span data-edit-id="introduce-4">을 </span><span class="hl" data-edit-id="introduce-204">잇다</span></h2>
+    <p class="lead"><span data-edit-id="introduce-5">도시를 직접 걸으며 공간의 맥락을 분석하고, 사람과 사람, 사람과 공간을 어떻게 연결할지 고민합니다. 소통이 끊이지 않는 </span><span class="green-grad" data-edit-id="introduce-205">지속가능한 도시</span><span data-edit-id="introduce-206">를 탐구하고 만드는 일에 열정을 쏟고 있습니다.</span></p>
 
     <div class="intro-grid">
       <div class="card profile reveal">
@@ -474,7 +478,7 @@ section,.hero{scroll-margin-top:64px}
           <div class="mono" role="img" aria-label="이호선 프로필 사진"></div>
           <div class="profile-info">
             <h3><span data-edit-id="introduce-8">이호선 </span><small data-edit-id="introduce-9">Ho-Seon Lee</small></h3>
-            <p class="role"><span data-edit-id="introduce-10">학부생 도시연구가</span><span class="role-sep" aria-hidden="true"></span><span data-edit-id="introduce-201">건국대학교 공과대학 사회환경공학부 (에코스마트시티융합전공)</span></p>
+            <p class="role"><span data-edit-id="introduce-10">학부생 도시연구가</span><span data-edit-id="introduce-201">건국대학교 공과대학 사회환경공학부 (에코스마트시티융합전공)</span></p>
           </div>
         </div>
         <dl class="profile-meta">
