@@ -401,29 +401,22 @@ section,.hero{scroll-margin-top:64px}
   .stat span{font-size:15px;font-weight:700}
 }
 /* profile head layout (user-directed) */
-.profile-head{display:flex;gap:24px;align-items:flex-start}
-.profile-head .mono{flex:0 0 auto;width:164px;height:auto;aspect-ratio:4/5;margin:0;border-radius:20px}
-.profile-info{flex:1 1 auto;min-width:0;padding-top:4px}
+.profile-head{display:flex;gap:24px;align-items:center}
+.profile-head .mono{flex:0 0 auto;width:210px;height:auto;aspect-ratio:4/5;margin:0;border-radius:20px}
+.profile-info{flex:1 1 auto;min-width:0}
 .profile-info h3{font-size:30px;line-height:1.25;word-break:keep-all}
-.profile-info .role{margin:6px 0 14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
-.profile-links{display:grid;gap:10px;margin:0}
-.profile-links div{min-width:0}
-.profile-links dt{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
-.profile-links dd{font-weight:700;overflow-wrap:anywhere}
-.profile-links a{color:var(--blue2);text-decoration:underline;text-underline-offset:3px}
+.profile-info .role{margin:6px 0 0;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:640px){
   .profile-head{gap:16px}
-  .profile-head .mono{width:118px;border-radius:16px}
-  .profile-info{padding-top:0}
+  .profile-head .mono{width:150px;border-radius:16px}
   .profile-info h3{font-size:24px}
   .profile-info h3 small{font-size:14px}
-  .profile-info .role{font-size:14.5px;margin-bottom:12px}
-  .profile-links{gap:8px}
-  .profile-links dd{font-size:14px}
+  .profile-info .role{font-size:14.5px}
 }
 @media(max-width:380px){
   .profile-head{gap:13px}
-  .profile-head .mono{width:104px}
+  .profile-head .mono{width:132px}
+  .profile-info .role{font-size:13.5px}
   .profile-info h3{font-size:22px}
 }
 </style>
@@ -478,11 +471,7 @@ section,.hero{scroll-margin-top:64px}
           <div class="mono" role="img" aria-label="이호선 프로필 사진"></div>
           <div class="profile-info">
             <h3><span data-edit-id="introduce-8">이호선 </span><small data-edit-id="introduce-9">Ho-Seon Lee</small></h3>
-            <p class="role" data-edit-id="introduce-10">도시연구가 • 건국대학교 공과대학 사회환경공학부 (에코스마트시티융합전공)</p>
-            <dl class="profile-links">
-              <div><dt data-edit-id="introduce-15">Email</dt><dd><a href="mailto:hoho05@konkuk.ac.kr" data-edit-id="introduce-16">hoho05@konkuk.ac.kr</a></dd></div>
-              <div><dt data-edit-id="introduce-17">Instagram</dt><dd><a href="https://www.instagram.com/urban_hoh" target="_blank" rel="noopener" data-edit-id="introduce-18">@urban_hoh</a></dd></div>
-            </dl>
+            <p class="role" data-edit-id="introduce-10">학부생 도시연구가 • 건국대학교 공과대학 사회환경공학부 (에코스마트시티융합전공)</p>
           </div>
         </div>
         <div class="quote">
@@ -491,6 +480,8 @@ section,.hero{scroll-margin-top:64px}
         </div>
         <dl class="profile-meta">
           <div><dt data-edit-id="introduce-13">생년월일</dt><dd data-edit-id="introduce-14">2005.07.26</dd></div>
+          <div><dt data-edit-id="introduce-15">Email</dt><dd><a href="mailto:hoho05@konkuk.ac.kr" data-edit-id="introduce-16">hoho05@konkuk.ac.kr</a></dd></div>
+          <div><dt data-edit-id="introduce-17">Instagram</dt><dd><a href="https://www.instagram.com/urban_hoh" target="_blank" rel="noopener" data-edit-id="introduce-18">@urban_hoh</a></dd></div>
           <div><dt data-edit-id="introduce-19">소속</dt><dd data-edit-id="introduce-20">건국대학교 사회환경공학부</dd></div>
         </dl>
 </div>
