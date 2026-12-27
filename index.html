@@ -81,6 +81,8 @@ h4.mini{font-size:15px;letter-spacing:.12em;color:var(--muted);margin:24px 0 4px
 .tl{padding:30px}
 .tl h3{font-size:21px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
 .tl h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--grad)}
+.tl h3 .dot{flex:none}
+.tl h3::after{content:"";flex:1;min-width:24px;height:2px;background:linear-gradient(90deg,var(--pale),transparent)}
 .tl ul{list-style:none;position:relative;padding-left:22px}
 .tl ul::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue1),var(--pale))}
 .tl li{position:relative;padding:0 0 18px}
@@ -157,7 +159,7 @@ footer{background:#0d1b3e;color:#c9d8f5;padding:56px 0 34px}
 .icard .ic{font-size:36px;margin-bottom:10px}
 .icard h3{font-size:18px}.icard p{color:var(--muted);font-size:14px;font-weight:600}
 .subhead{font-size:24px;margin:44px 0 18px;display:flex;align-items:center;gap:12px}
-.subhead::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--pale),transparent)}
+.subhead::after{content:"";flex:1;min-width:24px;height:2px;background:linear-gradient(90deg,var(--pale),transparent)}
 .values{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .vcard{padding:24px 26px;font-weight:700;font-size:16.5px;border-left:6px solid var(--blue2)}
 .tl .desc{color:var(--muted);font-size:14.5px;font-weight:500}
@@ -668,7 +670,7 @@ section,.hero{scroll-margin-top:64px}
       <button class="tab" data-f="insight" data-edit-id="projects-16">Publication &amp; Insight</button>
     </div></div>
     <div class="grid" id="pgrid"></div>
-    <h3 class="subhead" data-edit-id="projects-17">Other Experiences</h3>
+    <h3 class="subhead"><span data-edit-id="projects-17">Other Experiences </span><span style="font-size:15px;color:var(--muted);font-weight:600" data-edit-id="projects-62">기타 경험</span></h3>
     <div class="card tl reveal">
       <ul>
         <li><div class="date" data-edit-id="projects-18">2026.05 –</div><div class="what" data-edit-id="projects-19">대한민국 공군 병 879기</div><div class="desc" data-edit-id="projects-20">제15특수임무비행단 기지방호전대 군사경찰대대 과학화경계작전통제소대 부으뜸병사</div></li>
