@@ -418,7 +418,20 @@
  "home-33": "사회·문화",
  "home-34": "가 공존하는",
  "home-35": "학부생 도시연구가 ",
- "_styles": {},
+ "_styles": {
+  "introduce-3": {
+   "fontWeight": "800"
+  },
+  "introduce-10": {
+   "fontSize": "17px"
+  },
+  "introduce-8": {
+   "fontSize": "38px"
+  },
+  "introduce-9": {
+   "fontSize": "18px"
+  }
+ },
  "_images": {},
  "_projects": {}
 }
