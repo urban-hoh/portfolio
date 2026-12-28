@@ -54,7 +54,7 @@
  "introduce-34": "생년월일",
  "introduce-35": "2005.07.26.",
  "introduce-36": "PDF",
- "introduce-37": "PDF",
+ "introduce-37": "Resume PDF",
  "introduce-38": "이력서 PDF 내려받기 →",
  "introduce-39": "Contact",
  "introduce-40": "→",
@@ -156,11 +156,11 @@
  "introduce-225": "건국대학교",
  "introduce-131": "Careers ",
  "introduce-132": "2026 –",
- "introduce-133": "대한국토‧도시계획학회 (Korea Planning Association)",
+ "introduce-133": "대한국토‧도시계획학회",
  "introduce-134": "2024 –",
- "introduce-135": "한국도시설계학회 (Urban Design Institute of Korea)",
+ "introduce-135": "한국도시설계학회",
  "introduce-136": "2025 –",
- "introduce-137": "대한토목학회 (Korean Society of Civil Engineers)",
+ "introduce-137": "대한토목학회",
  "introduce-138": "2025",
  "introduce-139": "건국대학교 사회환경공학부 제8대 학생회 푸름",
  "introduce-140": "2024",
@@ -175,7 +175,7 @@
  "introduce-151": "공공성과 정의를 실현하는 주도적 소통 중심의 균형적 리더",
  "introduce-155": "WEB MAP · 도시답사 아카이브",
  "introduce-156": "걸어서 읽은 도시, 지도로 다시 읽기",
- "introduce-157": "인스타그램 @urban_hoh에 쌓아온 도시답사 기록을 웹지도로 옮겼습니다. 신도시, 교통•역세권 개발, 수변도시, 스마트시티•Urban AI, 도시정비•재생, 도시 장소성 등 카테고리별로 답사 장소를 탐색하고, 각 기록에서 원 게시글로 바로 이동할 수 있습니다.",
+ "introduce-157": "인스타그램 @urban_hoh에 쌓아온 도시답사 기록을 웹지도로 옮겼습니다. 신도시, 교통·역세권 개발, 수변도시, 스마트시티·Urban AI, 도시정비·재생, 도시 장소성 등 카테고리별로 답사 장소를 탐색하고, 각 기록에서 원 게시글로 바로 이동할 수 있습니다.",
  "introduce-158": "62",
  "introduce-159": "답사 장소",
  "introduce-160": "121",
@@ -320,7 +320,7 @@
  "proj-6-period": "2024.05.11.-2024.06.12.",
  "proj-6-desc": "건국대학교 공학관 내부 공터 정원의 낮은 공간 활용도를 문제로 인식하고, 에워싸는 구조로의 건물 재배치와 열선반사유리를 활용한 일조·통풍·배수 개선형 스마트 캠퍼스 공간을 제안함.",
  "proj-7-title": "러우전쟁 전후 피해 복구사업단지(우크라이나 부차·이르핀 지역을 중심으로)",
- "proj-7-award": "한민고등학교 정규동아리 건축환경탐구부 <세움> 활동 (동아리장)",
+ "proj-7-award": "한민고등학교 정규동아리 건축환경탐구부 <세움>",
  "proj-7-tools": "",
  "proj-7-team": "5",
  "proj-7-role": "문제분석, 공공공지 설계, 모형 제작, 연구포스터 제작, 소논문 작성, 발표자료 제작, 발표",
@@ -334,25 +334,25 @@
  "proj-8-period": "",
  "proj-8-desc": "한민고등학교 4층의 유휴 공간을 학생간 소통을 유도하는 모임형 학습 공간으로 재구성함. 현재 해당 공간은 수업, 프로젝트 및 휴게공간의 기능을 동시에 수행하며 활발히 활용되고 있음.",
  "proj-9-title": "2024년 일일 명예 성남시장 & 성남도시개발공사 일일 인턴",
- "proj-9-award": "",
+ "proj-9-award": "성남시",
  "proj-9-tools": "",
  "proj-9-team": "",
  "proj-9-role": "",
- "proj-9-period": "",
+ "proj-9-period": "2024.07.09.",
  "proj-9-desc": "성남시 탄천종합운동장의 비경기일 활용 저하 문제를 대상으로, 탄천 연계형 수변 스포츠, 스마트 공원 복합공간 재구성 방안을 제안함. 성남도시개발공사(ISDC) 일일 인턴으로서 업무 보고를 청취한 뒤 탄천종합운동장 일부 시설을 살피며 주민들의 민원에 대응함.",
  "proj-10-title": "서울연구원 <NExt100 청년대표단> 인터뷰",
- "proj-10-award": "",
+ "proj-10-award": "서울연구원",
  "proj-10-tools": "",
  "proj-10-team": "",
  "proj-10-role": "",
- "proj-10-period": "",
+ "proj-10-period": "2024.11.11.",
  "proj-10-desc": "성수동 젠트리피케이션 사례를 바탕으로, 공간의 물리적 변화뿐만 아니라 사람들의 공간 전유가 도시를 변화시키기 때문에 미래 서울이 시민 참여와 소통 공간을 바탕으로 발전돼야 할 것이라고 응답함.",
  "proj-11-title": "서울대학교 도시설계연구실 X 코사이어티 <도시관측챌린지> 1기",
- "proj-11-award": "",
+ "proj-11-award": "서울대학교 환경대학원",
  "proj-11-tools": "",
  "proj-11-team": "",
  "proj-11-role": "",
- "proj-11-period": "",
+ "proj-11-period": "2025.02.09.-2025.05.21.",
  "proj-11-desc": "도시관측챌린지 초대 구성원으로서 도시를 관측·해석하는 글을 통해 공간의 유동화와 가상공간의 도시적 가능성을 탐구함. 다양한 전공의 전문가들과 도시에 대한 각자의 시선을 공유하고 인사이트를 발견함.",
  "proj-12-title": "이호선, 박용태, 김현석(2026). 주정차를 위한 디지털 정밀지도 구축과 DRT 정차 가용성 판단 모델 개발: 광진구 고밀 주거지 도로교통 환경을 대상으로. 교통안전연구, 45(1), 163-184.",
  "proj-12-award": "",
@@ -396,7 +396,7 @@
  "introduce-207": "아래 네 가지 가치관을 바탕으로, \"시민들이 이동하고 모이는 신도시의 지속가능한 발전 방향을 그리는 도시전문가\"로 성장하고 있습니다.",
  "introduce-209": "Values ",
  "introduce-226": "Seoul, South Korea",
- "introduce-227": "Civil & Environmental Engineering (Convergence Major in Eco Smart City)",
+ "introduce-227": "Dept. of Civil & Environmental Engineering (Convergence Major in Eco Smart City)",
  "introduce-228": "Paju, South Korea",
  "introduce-230": "관심분야",
  "introduce-231": "가치관",
@@ -408,7 +408,7 @@
  "introduce-237": "준회원 (Associate Member)",
  "introduce-238": "준회원 (Associate Member)",
  "introduce-239": "학생회원 (Student Member)",
- "introduce-240": "소통복지국 국원 (Member, Communication & Welfare Department)",
+ "introduce-240": "소통복지국 국원 (Member)",
  "introduce-241": "일일 명예 성남시장 (Honorary Mayor of Seongnam City for a day)",
  "introduce-242": "부기장 (Vice Leader)",
  "introduce-243": "일반기자 (Reporter)",
@@ -423,15 +423,122 @@
    "fontWeight": "800"
   },
   "introduce-10": {
-   "fontSize": "17px"
+   "fontSize": "18px"
   },
   "introduce-8": {
-   "fontSize": "38px"
+   "fontSize": "40px"
   },
   "introduce-9": {
-   "fontSize": "18px"
+   "fontSize": "20px"
+  },
+  "introduce-23": {
+   "fontSize": "15px"
+  },
+  "introduce-156": {
+   "color": "#17213b"
+  },
+  "introduce-59": {
+   "fontSize": "14px"
+  },
+  "introduce-56": {
+   "fontSize": "14px"
+  },
+  "introduce-53": {
+   "fontSize": "14px"
+  },
+  "introduce-50": {
+   "fontSize": "14px"
+  },
+  "introduce-47": {
+   "fontSize": "14px"
+  },
+  "introduce-44": {
+   "fontSize": "14px"
+  },
+  "introduce-104": {
+   "fontSize": "12px"
+  },
+  "introduce-107": {
+   "fontSize": "12px"
+  },
+  "introduce-110": {
+   "fontSize": "12px"
+  },
+  "introduce-101": {
+   "fontSize": "12px"
+  },
+  "introduce-98": {
+   "fontSize": "12px"
+  },
+  "introduce-95": {
+   "fontSize": "12.1px"
+  },
+  "introduce-121": {
+   "fontWeight": "800",
+   "fontSize": "14px"
+  },
+  "introduce-124": {
+   "fontWeight": "800",
+   "fontSize": "14px"
+  },
+  "introduce-127": {
+   "fontWeight": "800",
+   "fontSize": "14px"
+  },
+  "introduce-130": {
+   "fontWeight": "800",
+   "fontSize": "14px"
+  },
+  "introduce-114": {
+   "fontWeight": "800"
+  },
+  "introduce-117": {
+   "fontWeight": "800"
+  },
+  "introduce-226": {
+   "fontSize": "12px"
+  },
+  "introduce-228": {
+   "fontSize": "12px"
   }
  },
  "_images": {},
- "_projects": {}
+ "_projects": {
+  "6": {
+   "title": "러우전쟁 전후 피해 복구사업단지(우크라이나 부차·이르핀 지역을 중심으로)",
+   "award": "한민고등학교 정규동아리 건축환경탐구부 <세움>",
+   "desc": "한민고등학교 동아리 건축환경탐구부 '세움' 기장으로서 동아리를 이끌며 활동을 기획 및 진행함. GIS 자료를 활용해 전쟁 피해 지역(우크라이나 부차·이르핀 일대)의 공간 특성을 분석하고, 시장과 공원을 결합한 '파크마켓' 개념을 통해 전후 커뮤니티 회복을 고려한 공간 유연화 설계 모델을 제안함.",
+   "period": "2022.08.18.-2022.11.12.",
+   "tools": "",
+   "role": "문제분석, 공공공지 설계, 모형 제작, 연구포스터 제작, 소논문 작성, 발표자료 제작, 발표",
+   "team": "5"
+  },
+  "8": {
+   "title": "2024년 일일 명예 성남시장 & 성남도시개발공사 일일 인턴",
+   "award": "성남시",
+   "desc": "성남시 탄천종합운동장의 비경기일 활용 저하 문제를 대상으로, 탄천 연계형 수변 스포츠, 스마트 공원 복합공간 재구성 방안을 제안함. 성남도시개발공사(ISDC) 일일 인턴으로서 업무 보고를 청취한 뒤 탄천종합운동장 일부 시설을 살피며 주민들의 민원에 대응함.",
+   "period": "2024.07.09.",
+   "tools": "",
+   "role": "",
+   "team": ""
+  },
+  "9": {
+   "title": "서울연구원 <NExt100 청년대표단> 인터뷰",
+   "award": "서울연구원",
+   "desc": "성수동 젠트리피케이션 사례를 바탕으로, 공간의 물리적 변화뿐만 아니라 사람들의 공간 전유가 도시를 변화시키기 때문에 미래 서울이 시민 참여와 소통 공간을 바탕으로 발전돼야 할 것이라고 응답함.",
+   "period": "2024.11.11.",
+   "tools": "",
+   "role": "",
+   "team": ""
+  },
+  "10": {
+   "title": "서울대학교 도시설계연구실 X 코사이어티 <도시관측챌린지> 1기",
+   "award": "서울대학교 환경대학원",
+   "desc": "도시관측챌린지 초대 구성원으로서 도시를 관측·해석하는 글을 통해 공간의 유동화와 가상공간의 도시적 가능성을 탐구함. 다양한 전공의 전문가들과 도시에 대한 각자의 시선을 공유하고 인사이트를 발견함.",
+   "period": "2025.02.09.-2025.05.21.",
+   "tools": "",
+   "role": "",
+   "team": ""
+  }
+ }
 }
