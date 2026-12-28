@@ -200,6 +200,45 @@ footer{background:#0d1b3e;color:#c9d8f5;padding:56px 0 34px}
 .modal .close{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;cursor:pointer;color:var(--ink)}
 @media(max-width:640px){.modal .meta{grid-template-columns:1fr}.modal .mbody{padding:24px 20px}}
 
+/* project detail page (fullscreen view) */
+.pdetail{position:fixed;inset:0;z-index:90;overflow-y:auto;background:#fff;color:var(--ink)}
+.pdetail[hidden]{display:none}
+.pdetail .dtop{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:12px 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pdetail .dback{border:1px solid var(--line);background:#fff;color:var(--blue2);font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer}
+.pdetail .dback:hover{background:#eef4fc}
+.pdetail .dcat{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue2)}
+.pdetail .dnum{margin-left:auto;font-weight:800;font-style:italic;color:var(--muted)}
+.pdetail .dwrap{max-width:860px;margin:0 auto;padding:30px 22px 70px}
+.pdetail .dthumb{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;background:#eef4fc;border:1px solid var(--line)}
+.pdetail .dthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pdetail .dthumb.noimg{aspect-ratio:auto;height:240px;border:0}
+.pdetail .dthumb svg{width:96px;height:96px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.pdetail h2{font-size:clamp(25px,4.4vw,36px);line-height:1.35;margin:26px 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+.pdetail .daward{font-weight:800;color:var(--deep);font-size:16.5px;margin-bottom:16px;word-break:keep-all}
+.pdetail .dtags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.pdetail .dmeta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.pdetail .dmeta div{background:#f4f8ff;border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.pdetail .dmeta dt{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.pdetail .dmeta dd{font-weight:700;margin-top:2px;word-break:keep-all}
+.pdetail .ddesc{color:#33415c;font-size:16.5px;line-height:1.85;white-space:pre-line;word-break:keep-all}
+.pdetail .dnav{display:flex;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.pdetail .dnav button{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit}
+.pdetail .dnav button.next{text-align:right}
+.pdetail .dnav button:hover:not(:disabled){border-color:var(--blue2);background:#eef4fc}
+.pdetail .dnav button:disabled{opacity:.38;cursor:default}
+.pdetail .dnav small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+.pdetail .dnav b{display:block;font-size:14.5px;line-height:1.4;word-break:keep-all}
+@media(max-width:640px){.pdetail .dmeta{grid-template-columns:1fr}.pdetail .dwrap{padding:20px 16px 56px}.pdetail .dtop{padding:10px 14px}.pdetail .dthumb{aspect-ratio:4/3}.pdetail .dnav{flex-direction:column}}
+html[data-theme="dark"] .pdetail{background:#0b1526}
+html[data-theme="dark"] .pdetail .dtop{background:rgba(11,21,38,.92)}
+html[data-theme="dark"] .pdetail .dback,html[data-theme="dark"] .pdetail .dnav button{background:#111f36;color:var(--ink)}
+html[data-theme="dark"] .pdetail .dback{color:#9fc7f5}
+html[data-theme="dark"] .pdetail .dnav button:hover:not(:disabled){background:#16263f}
+html[data-theme="dark"] .pdetail .daward{color:#9fc7f5}
+html[data-theme="dark"] .pdetail .dmeta div{background:#13233c}
+html[data-theme="dark"] .pdetail .ddesc{color:#c3d0e4}
+html[data-theme="dark"] .pdetail .dthumb{background:#16263f}
+
 /* gap fill: hero art, monogram, skills, category cards, thumb label, sitemap */
 .hero .gridart{position:absolute;inset:0;opacity:.28;pointer-events:none}
 .hero .cover-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:9px 20px;font-weight:800;margin-bottom:18px;backdrop-filter:blur(4px)}
@@ -793,14 +832,7 @@ html[data-theme="dark"] footer{background:#081020;border-top:1px solid var(--lin
   </div>
 </section>
 
-<div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="backdrop" id="mbackdrop"></div>
-  <div class="box">
-    <div class="closebar"><button class="close" id="mclose" aria-label="닫기">✕</button></div>
-    <div class="mthumb" id="mthumb"></div>
-    <div class="mbody" id="mbody"></div>
-  </div>
-</div>
+<section class="pdetail" id="pdetail" hidden aria-label="프로젝트 상세"></section>
 
 <footer>
   <div class="wrap">
@@ -848,7 +880,7 @@ var ICONS = {
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 19a1 1 0 0 1 1-1h13"/></svg>',
   city:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 21V8h7v13M11 21V4h9v17M2 21h20"/><path d="M7 12h1M7 16h1M15 8h1M15 12h1M15 16h1"/></svg>'
 };
-var UI={more:"상세 보기 →",tools:"사용툴",team:"인원",role:"역할",period:"기간",notion:"원본 Notion 상세 페이지"};
+var UI={more:"상세 보기 →",tools:"사용툴",team:"인원",role:"역할",period:"기간"};
 var PROJECTS = [
  {
   "c": "action",
@@ -1214,42 +1246,84 @@ function render(filter){
       + '<span class="more">'+esc(UI.more)+'</span></div></article>';
   }).join("");
 }
-/* project detail modal */
-var modal=document.getElementById("pmodal"), mthumb=document.getElementById("mthumb"), mbody=document.getElementById("mbody");
+/* project detail page (hash routing: #project-N) */
+var detail=document.getElementById("pdetail");
+var detailIndex=-1, detailFromList=false, lastFocus=null;
 function metaItem(label,val){return val?'<div><dt>'+label+'</dt><dd>'+esc(val)+'</dd></div>':'';}
-function openModal(p){
-  mthumb.className="mthumb "+p.t;
-  mthumb.classList.toggle("noimg",!p.img);
-  mthumb.innerHTML=p.img?'<img class="pimg" src="'+p.img+'" alt="'+esc(p.title)+'"'+(p.c==="insight"?' style="object-position:center top"':'')+'>':ICONS[p.icon];
-  mbody.innerHTML='<span class="cat">'+CATNAME[p.c]+'</span>'
-    +'<h3>'+esc(p.title)+'</h3>'
-    +(p.award?'<div class="maward">'+esc(p.award)+'</div>':'')
-    +(p.tags&&p.tags.length?'<div class="mtags">'+tagChips(p)+'</div>':'')
-    +'<p class="mdesc">'+esc(p.desc)+'</p>'
-    +((p.tools||p.team||p.role||p.period)?'<dl class="meta">'
-    +metaItem(UI.tools,p.tools)+metaItem(UI.team,/^\d+$/.test(p.team||"")?p.team+"명":p.team)
-    +metaItem(UI.role,p.role)+metaItem(UI.period,p.period)
-    +'</dl>':'')
+function isEditMode(){return new URLSearchParams(location.search).get("edit")==="1";}
+function renderDetail(i){
+  var p=PROJECTS[i]; if(!p) return;
+  detailIndex=i;
+  var prev=PROJECTS[i-1], next=PROJECTS[i+1];
+  detail.innerHTML='<div class="dtop"><button type="button" class="dback" id="dback">← 목록으로</button>'
+    +'<span class="dcat">'+CATNAME[p.c]+'</span>'
+    +'<span class="dnum">'+String(i+1).padStart(2,"0")+' / '+PROJECTS.length+'</span></div>'
+    +'<div class="dwrap">'
+    +'<div class="dthumb '+(p.img?'':p.t+' noimg')+'">'
+    +(p.img?'<img src="'+p.img+'" alt="'+esc(p.title)+'"'+(p.c==="insight"?' style="object-position:center top"':'')+'>':ICONS[p.icon])
+    +'</div>'
+    +'<h2>'+esc(p.title)+'</h2>'
+    +(p.award?'<div class="daward">'+esc(p.award)+'</div>':'')
+    +(p.tags&&p.tags.length?'<div class="dtags">'+tagChips(p)+'</div>':'')
+    +((p.period||p.tools||p.role||p.team)?'<dl class="dmeta">'
+      +metaItem(UI.period,p.period)+metaItem(UI.tools,p.tools)
+      +metaItem(UI.role,p.role)+metaItem(UI.team,/^\d+$/.test(p.team||"")?p.team+"명":p.team)
+      +'</dl>':'')
+    +'<p class="ddesc">'+esc(p.desc)+'</p>'
     +(p.video?'<div class="videowrap"><iframe src="https://www.youtube.com/embed/'+p.video+'?start=43" title="YouTube" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>':'')
-    +'<a class="gbtn" href="'+p.link+'" target="_blank" rel="noopener">'+esc(UI.notion)+' <span class="arr">→</span></a>';
-  lastFocus=document.activeElement;
-  modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
-  modal.querySelector(".box").scrollTop=0; document.getElementById("mclose").focus();
-  document.body.style.overflow="hidden";
+    +'<div class="dnav">'
+    +'<button type="button" id="dprev"'+(prev?'':' disabled')+'><small>← 이전 프로젝트</small><b>'+(prev?esc(prev.title):'첫 프로젝트입니다')+'</b></button>'
+    +'<button type="button" class="next" id="dnext"'+(next?'':' disabled')+'><small>다음 프로젝트 →</small><b>'+(next?esc(next.title):'마지막 프로젝트입니다')+'</b></button>'
+    +'</div></div>';
+  document.getElementById("dback").addEventListener("click",goBackToList);
+  if(prev) document.getElementById("dprev").addEventListener("click",function(){goProject(i-1);});
+  if(next) document.getElementById("dnext").addEventListener("click",function(){goProject(i+1);});
 }
-var lastFocus=null;
-function closeModal(){if(!modal.classList.contains("open"))return;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";mbody.innerHTML="";mthumb.innerHTML="";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function openDetail(i){
+  if(!PROJECTS[i]) return;
+  if(detail.hidden){ lastFocus=document.activeElement; }
+  renderDetail(i);
+  detail.hidden=false;
+  detail.scrollTop=0;
+  document.body.style.overflow="hidden";
+  var b=document.getElementById("dback"); if(b) b.focus({preventScroll:true});
+}
+function closeDetail(){
+  if(detail.hidden) return;
+  detail.hidden=true; detail.innerHTML=""; detailIndex=-1; detailFromList=false;
+  document.body.style.overflow="";
+  if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+function goProject(i){ history.replaceState(null,"","#project-"+(i+1)); openDetail(i); } /* 이전/다음은 히스토리를 쌓지 않아 뒤로가기 한 번에 목록으로 */
+function goBackToList(){
+  if(detailFromList){ history.back(); }
+  else { location.hash="projects"; }
+}
+function routeDetail(){
+  var m=location.hash.match(/^#project-(\d+)$/);
+  if(m && PROJECTS[+m[1]-1]){ openDetail(+m[1]-1); }
+  else { closeDetail(); }
+}
+window.__refreshDetail=function(){ if(!detail.hidden&&detailIndex>=0) renderDetail(detailIndex); };
 grid.addEventListener("click",function(e){
-  var card=e.target.closest(".pcard"); if(card) openModal(PROJECTS[+card.dataset.i]);
+  if(isEditMode()) return; /* 편집 모드에서는 편집 패널 우선 */
+  var card=e.target.closest(".pcard"); if(!card) return;
+  detailFromList=true;
+  var target="#project-"+(+card.dataset.i+1);
+  if(location.hash===target) openDetail(+card.dataset.i);
+  else location.hash=target;
 });
 grid.addEventListener("keydown",function(e){
+  if(isEditMode()) return;
   var card=e.target.closest(".pcard");
-  if(card && (e.key==="Enter"||e.key===" ")){e.preventDefault();openModal(PROJECTS[+card.dataset.i]);}
+  if(card && (e.key==="Enter"||e.key===" ")){e.preventDefault();card.click();}
 });
-document.getElementById("mclose").addEventListener("click",closeModal);
-document.getElementById("mbackdrop").addEventListener("click",closeModal);
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+window.addEventListener("hashchange",routeDetail);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!detail.hidden) goBackToList();
+});
 render("all");
+routeDetail();
 function setFilter(f){
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.f===f);});
   render(f);
@@ -1370,6 +1444,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
       needRender=true;
     }); }
     window.__content=c;
+    if(window.__refreshDetail) window.__refreshDetail();
     if(needRender){
       var on=document.querySelector(".tab.on");
       render(on?on.dataset.f:"all");
