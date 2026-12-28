@@ -1254,7 +1254,7 @@ function metaItem(label,val,cls){return val?'<div'+(cls?' class="'+cls+'"':'')+'
 function isEditMode(){return new URLSearchParams(location.search).get("edit")==="1";}
 
 
-var EXTRA_FILES={0:["extra1-1.js", "extra1-2.js"],1:["extra2-1.js", "extra2-2.js", "extra2-3.js", "extra2-4.js", "extra2-5.js", "extra2-6.js", "extra2-7.js"]};
+var EXTRA_FILES={0:["extra1-1.js", "extra1-2.js"],1:["extra2-1.js?v=2", "extra2-2.js?v=2", "extra2-3.js?v=2", "extra2-4.js?v=2"]};
 var extraLoaded={};
 function loadExtra(i){
   var slot=document.getElementById("dextra-slot"); if(!slot) return;
@@ -1294,27 +1294,11 @@ function extra1Html(){
     +'<p style="margin:0 0 14px"><a class="gbtn" href="https://joey0740.github.io/gwangjin_parking_map/" target="_blank" rel="noopener">디지털 정밀지도 바로가기 →</a></p>'
     +'<iframe class="dmap" src="https://joey0740.github.io/gwangjin_parking_map/" title="광진구 주정차 디지털 정밀지도" loading="lazy"></iframe></div>';
 }
-function downloadPdf2(btn){
-  var sub=btn.querySelector(".pdfsub"); btn.disabled=true; if(sub) sub.textContent="PDF 불러오는 중…";
-  Promise.all([1,2,3,4,5].map(function(n){return fetch("project2-report-"+n+".txt").then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}))
-  .then(function(parts){
-    var bin=atob(parts.join("")); var bytes=new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-    var url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
-    var a=document.createElement("a"); a.href=url; a.download="project2-report.pdf"; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url);},4000);
-    btn.disabled=false; if(sub) sub.textContent="답사 보고서 PDF 내려받기 →";
-  }).catch(function(){ btn.disabled=false; if(sub) sub.textContent="PDF를 불러오지 못했습니다. 다시 시도 →"; });
-}
 function extra2Html(){
   return '<div class="dextra"><h3>연구포스터</h3><div class="dposterwrap">'+EXTRA2.poster.map(function(s,i){return '<a href="'+s+'" target="_blank" rel="noopener"><img src="'+s+'" alt="Z VALLEY 연구포스터 '+(i===0?'상단':'하단')+'" loading="lazy"></a>';}).join('')+'</div></div>'
-    +'<div class="dextra"><h3>작품설명서</h3><div class="dslides">'
-    +EXTRA2B.art.map(function(s,i){return '<a href="'+s+'" target="_blank" rel="noopener"><img src="'+s+'" alt="작품설명서 '+(i+1)+'페이지" loading="lazy"></a>';}).join('')
-    +'</div></div>'
-    +'<div class="dextra"><h3>사이트분석</h3><a href="'+EXTRA2.sitemap+'" target="_blank" rel="noopener"><img class="dposter" src="'+EXTRA2.sitemap+'" alt="구로디지털단지역 일대 건물 용도 분석 지도" loading="lazy"></a><p class="dcap">구로디지털단지역 일대 건물 용도 분석</p></div>'
-    +'<div class="dextra"><h3>답사 보고서</h3><p style="margin:0 0 14px;color:var(--muted)">프로젝트 전 구로디지털단지역 일대를 답사하며 기록한 사이트 분석 보고서입니다. 핵심 페이지를 먼저 보여드립니다.</p><div class="dslides">'
-    +EXTRA2B.rep.map(function(s,i){return '<a href="'+s+'" target="_blank" rel="noopener"><img src="'+s+'" alt="답사 보고서 핵심 페이지 '+(i+1)+'" loading="lazy"></a>';}).join('')
-    +'</div><div class="resume profile-resume" style="margin-top:18px"><h3>답사 보고서</h3><p style="margin:0;font-size:14.5px;color:rgba(255,255,255,.85)">구로디지털단지역 사이트 분석 및 프로젝트 계획 보고서 전체 파일입니다.</p><div class="resume-actions"><button type="button" class="resumelink dpdfbtn" onclick="downloadPdf2(this)"><span class="pdfic">PDF</span><span><b>PDF</b><span class="pdfsub">답사 보고서 PDF 내려받기 →</span></span></button></div></div></div>';
+    +'<div class="dextra"><h3>답사 보고서</h3><p style="margin:0 0 14px;color:var(--muted)">프로젝트 전 구로디지털단지역 일대를 답사하며 기록한 사이트 분석 보고서입니다.</p><div class="dslides">'
+    +EXTRA2.rep.map(function(s,i){return '<a href="'+s+'" target="_blank" rel="noopener"><img src="'+s+'" alt="답사 보고서 페이지 '+(i+1)+'" loading="lazy"></a>';}).join('')
+    +'</div></div>';
 }
 function renderDetail(i){
   var p=PROJECTS[i]; if(!p) return;
