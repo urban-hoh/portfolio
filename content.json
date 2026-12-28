@@ -5,7 +5,7 @@
  "header-4": "Introduce",
  "header-5": "Projects",
  "header-6": "Contacts",
- "home-1": "이호선(@urban_hoh)의 포트폴리오",
+ "home-1": "urban_hoh의 포트폴리오",
  "home-2": "URBAN RESEARCH PORTFOLIO",
  "home-5": "안녕하세요!",
  "home-6": "\"지속가능한 도시\"",
@@ -386,7 +386,7 @@
  "ui-notion": "원본 Notion 상세 페이지",
  "home-24": "사람과 도시를 잇는",
  "home-27": "교통",
- "home-28": "위에",
+ "home-28": "위에,",
  "home-29": "공간",
  "home-30": "을 올리고,",
  "home-31": "스마트 기술",
@@ -507,6 +507,40 @@
   },
   "projects-1": {
    "fontSize": "15px"
+  },
+  "home-10": {
+   "fontSize": "17px"
+  },
+  "home-12": {
+   "fontSize": "17px"
+  },
+  "home-25": {
+   "fontSize": "17px"
+  },
+  "home-14": {
+   "fontSize": "17px"
+  },
+  "home-11": {
+   "fontSize": "17px"
+  },
+  "home-13": {
+   "fontSize": "17px"
+  },
+  "home-26": {
+   "fontSize": "17px"
+  },
+  "home-15": {
+   "fontSize": "17px"
+  },
+  "home-17": {
+   "fontSize": "17px"
+  },
+  "introduce-39": {
+   "fontSize": "17px"
+  },
+  "introduce-40": {
+   "fontSize": "17px",
+   "fontWeight": "800"
   }
  },
  "_images": {},
