@@ -490,10 +490,11 @@
    "fontSize": "14px"
   },
   "introduce-114": {
-   "fontWeight": "800"
+   "fontWeight": "800",
+   "fontSize": "14px"
   },
   "introduce-117": {
-   "fontSize": "15px",
+   "fontSize": "14px",
    "fontWeight": "800"
   },
   "introduce-226": {
