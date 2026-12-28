@@ -348,7 +348,7 @@
  "proj-10-period": "2024.11.11.",
  "proj-10-desc": "성수동 젠트리피케이션 사례를 바탕으로, 공간의 물리적 변화뿐만 아니라 사람들의 공간 전유가 도시를 변화시키기 때문에 미래 서울이 시민 참여와 소통 공간을 바탕으로 발전돼야 할 것이라고 응답함.",
  "proj-11-title": "서울대학교 도시설계연구실 X 코사이어티 <도시관측챌린지> 1기",
- "proj-11-award": "서울대학교 환경대학원",
+ "proj-11-award": "서울대학교 환경대학교",
  "proj-11-tools": "",
  "proj-11-team": "",
  "proj-11-role": "",
@@ -396,7 +396,7 @@
  "introduce-207": "아래 네 가지 가치관을 바탕으로, \"시민들이 이동하고 모이는 신도시의 지속가능한 발전 방향을 그리는 도시전문가\"로 성장하고 있습니다.",
  "introduce-209": "Values ",
  "introduce-226": "Seoul, South Korea",
- "introduce-227": "Dept. of Civil & Environmental Engineering (Convergence Major in Eco Smart City)",
+ "introduce-227": "Civil & Environmental Engineering (Convergence Major in Eco Smart City)",
  "introduce-228": "Paju, South Korea",
  "introduce-230": "관심분야",
  "introduce-231": "가치관",
@@ -493,6 +493,7 @@
    "fontWeight": "800"
   },
   "introduce-117": {
+   "fontSize": "15px",
    "fontWeight": "800"
   },
   "introduce-226": {
@@ -541,6 +542,48 @@
   "introduce-40": {
    "fontSize": "17px",
    "fontWeight": "800"
+  },
+  "introduce-159": {
+   "fontSize": "15px"
+  },
+  "introduce-161": {
+   "fontSize": "15px"
+  },
+  "introduce-163": {
+   "fontSize": "15px"
+  },
+  "introduce-164": {
+   "fontSize": "17px"
+  },
+  "introduce-165": {
+   "fontSize": "17px"
+  },
+  "contacts-3": {
+   "fontSize": "17px"
+  },
+  "contacts-15": {
+   "fontSize": "17px"
+  },
+  "contacts-4": {
+   "fontSize": "17px"
+  },
+  "contacts-16": {
+   "fontSize": "17px"
+  },
+  "footer-2": {
+   "fontSize": "17px"
+  },
+  "footer-7": {
+   "fontSize": "17px"
+  },
+  "footer-11": {
+   "fontSize": "17px"
+  },
+  "footer-14": {
+   "fontSize": "17px"
+  },
+  "footer-1": {
+   "fontWeight": "800"
   }
  },
  "_images": {},
@@ -574,7 +617,7 @@
   },
   "10": {
    "title": "서울대학교 도시설계연구실 X 코사이어티 <도시관측챌린지> 1기",
-   "award": "서울대학교 환경대학원",
+   "award": "서울대학교 환경대학교",
    "desc": "도시관측챌린지 초대 구성원으로서 도시를 관측·해석하는 글을 통해 공간의 유동화와 가상공간의 도시적 가능성을 탐구함. 다양한 전공의 전문가들과 도시에 대한 각자의 시선을 공유하고 인사이트를 발견함.",
    "period": "2025.02.09.-2025.05.21.",
    "tools": "",
