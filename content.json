@@ -500,6 +500,13 @@
   },
   "introduce-228": {
    "fontSize": "12px"
+  },
+  "introduce-1": {
+   "fontSize": "15px",
+   "fontWeight": "800"
+  },
+  "projects-1": {
+   "fontSize": "15px"
   }
  },
  "_images": {},
