@@ -136,6 +136,7 @@
     els.groupList.innerHTML="";
     var groups={}, order=[];
     Object.keys(data).forEach(function(id){
+      if(typeof data[id]!=="string") return; /* _styles 등 편집 모드 데이터는 건너뜀 */
       var m=META[id]||{group:"기타",label:(data[id]||"").slice(0,42)};
       if(q && (m.group+" "+m.label+" "+id+" "+data[id]).toLowerCase().indexOf(q)===-1) return;
       if(!groups[m.group]){ groups[m.group]=[]; order.push(m.group); }
