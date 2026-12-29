@@ -1240,7 +1240,11 @@ var CATNAME = {action:"ACTION & DESIGN", seminar:"SEMINAR", insight:"PUBLICATION
 var CATLINK = {action:"https://little-sky-ec3.notion.site/contest-urbanhoh", seminar:"https://little-sky-ec3.notion.site/activity-urbanhoh", insight:"https://little-sky-ec3.notion.site/study-urbanhoh"};
 var grid = document.getElementById("pgrid");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function tagChips(p){return (p.tags||[]).map(function(t){return '<span class="tagchip">'+esc(t)+'</span>';}).join("");}
+function tagChips(p,pi){return (p.tags||[]).map(function(t,j){
+  if(pi===undefined) return '<span class="tagchip">'+esc(t)+'</span>';
+  var id="detail-"+(pi+1)+"-tag-"+j;
+  return '<span class="tagchip"'+dAttr(id)+'>'+dText(id,t)+'</span>';
+}).join("");}
 
 /* ===== 고해상도 이미지 외부 파일 (img/*.txt = JPEG base64) =====
    프로젝트 이미지 값은 "img:img/p01-slide1.txt@1920x1080" 형식의 참조 문자열.
@@ -1250,13 +1254,16 @@ var IMG_BASE="https://urban-hoh.github.io/portfolio/";
 var IMG_VER="?v=1";
 var imgCache={};
 function isImgRef(s){return typeof s==="string"&&s.indexOf("img:")===0;}
-function imgTag(s,alt,cls,style){
-  var st=style?' style="'+style+'"':'';
-  if(!isImgRef(s)) return '<img'+(cls?' class="'+cls+'"':'')+' src="'+s+'" alt="'+esc(alt)+'" loading="lazy"'+st+'>';
+function imgTag(s,alt,cls,style,editId,extraAttr){
+  var st=style?' style="'+style+'"':'', ea=extraAttr||'';
+  var ov=editId&&window.__content&&window.__content._images?window.__content._images[editId]:null;
+  if(ov) return '<img'+(cls?' class="'+cls+'"':'')+' data-img-id="'+editId+'" data-img-override="1" src="'+ov+'" alt="'+esc(alt)+'" loading="lazy"'+st+ea+'>';
+  var ia=editId?' data-img-id="'+editId+'"':'';
+  if(!isImgRef(s)) return '<img'+(cls?' class="'+cls+'"':'')+ia+' src="'+s+'" alt="'+esc(alt)+'" loading="lazy"'+st+ea+'>';
   var m=s.slice(4).match(/^(.+?)@(\d+)x(\d+)$/);
   var file=m?m[1]:s.slice(4), w=m?m[2]:"", ht=m?m[3]:"";
-  return '<img'+(cls?' class="'+cls+'"':'')+' data-imgfile="'+file+'"'+(w?' width="'+w+'" height="'+ht+'"':'')
-    +' src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="'+esc(alt)+'" loading="lazy"'+st+'>';
+  return '<img'+(cls?' class="'+cls+'"':'')+ia+' data-imgfile="'+file+'"'+(w?' width="'+w+'" height="'+ht+'"':'')
+    +' src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="'+esc(alt)+'" loading="lazy"'+st+ea+'>';
 }
 function fetchImg(file){
   if(!imgCache[file]){
@@ -1267,7 +1274,7 @@ function fetchImg(file){
   return imgCache[file];
 }
 function hydrateImg(el){
-  if(!el||el.dataset.loaded) return; el.dataset.loaded="1";
+  if(!el||el.dataset.loaded||el.dataset.imgOverride) return; el.dataset.loaded="1";
   fetchImg(el.dataset.imgfile).then(function(src){el.src=src;})
   .catch(function(){el.dataset.loaded=""; el.alt=(el.alt||"")+" (이미지를 불러오지 못했습니다)";});
 }
@@ -1323,8 +1330,18 @@ function render(filter){
 /* project detail page (hash routing: #project-N) */
 var detail=document.getElementById("pdetail");
 var detailIndex=-1, detailFromList=false, lastFocus=null;
-function metaItem(label,val,cls){return val?'<div'+(cls?' class="'+cls+'"':'')+'><dt>'+label+'</dt><dd>'+esc(val)+'</dd></div>':'';}
+function metaItem(label,val,cls,editId){return val?'<div'+(cls?' class="'+cls+'"':'')+'><dt>'+label+'</dt><dd'+(editId?dAttr(editId):'')+'>'+esc(val)+'</dd></div>':'';}
 function isEditMode(){return new URLSearchParams(location.search).get("edit")==="1";}
+/* 상세 페이지 텍스트 오버라이드: content.json 평면 키 detail-N-... (편집 모드에서 클릭 수정, _styles 스타일도 함께 적용) */
+function dOv(id,fallback){var c=window.__content;return (c&&typeof c[id]==="string")?c[id]:fallback;}
+function dText(id,fallback){return esc(dOv(id,fallback));}
+function dAttr(id,baseStyle){
+  var c=window.__content,s=(c&&c._styles&&c._styles[id])||{},st=baseStyle||"";
+  if(s.fontSize)st+="font-size:"+s.fontSize+";";
+  if(s.fontWeight)st+="font-weight:"+s.fontWeight+";";
+  if(s.color)st+="color:"+s.color+";";
+  return ' data-edit-id="'+id+'"'+(st?' style="'+st+'"':'');
+}
 
 
 function downloadPdf1(btn){
@@ -1353,12 +1370,12 @@ function downloadPdfParts(btn,prefix,count,filename,label){
   }).catch(function(){ btn.disabled=false; if(sub) sub.textContent="PDF를 불러오지 못했습니다. 다시 시도 →"; });
 }
 function extra1Html(){
-  return '<div class="dextra"><h3>학술제 포스터</h3>'+imgTag(PROJECT_EXTRAS[1].poster,"제1회 사회환경공학부 학술제 포스터","dposter")+'</div>'
-    +'<div class="dextra"><h3>본선 발표자료</h3><div class="dslides">'
-    +PROJECT_EXTRAS[1].slides.map(function(s,j){var caps=["표지","연구 방법 및 협업 계획","정적 정밀지도 제작 — QGIS 레이어 구축","정적 정밀지도 분석 — 주정차 어려운 지역","동적 정밀지도 제작 — 탄력적 허용주정차 실시간 반영","연구 활용 방안 — 자율주행·DRT 연계"];return '<figure style="margin:0">'+imgTag(s,"본선 발표자료 — "+caps[j])+'<figcaption class="dcap">'+caps[j]+'</figcaption></figure>';}).join('')
-    +'</div><div class="resume profile-resume" style="margin-top:18px"><h3>발표자료</h3><p style="margin:0;font-size:14.5px;color:rgba(255,255,255,.85)">제1회 건국대학교 사회환경공학부 학술제 본선 발표자료 전체 파일입니다.</p><div class="resume-actions"><button type="button" class="resumelink dpdfbtn" onclick="downloadPdf1(this)"><span class="pdfic">PDF</span><span><b>PDF</b><span class="pdfsub">발표자료 PDF 내려받기 →</span></span></button></div></div></div>'
-    +'<div class="dextra"><h3>디지털 정밀지도</h3>'
-    +'<p style="margin:0 0 14px"><a class="gbtn" href="https://joey0740.github.io/gwangjin_parking_map/" target="_blank" rel="noopener">디지털 정밀지도 바로가기 →</a></p>'
+  return '<div class="dextra"><h3'+dAttr("detail-1-s0-title")+'>'+dText("detail-1-s0-title","학술제 포스터")+'</h3>'+imgTag(PROJECT_EXTRAS[1].poster,"제1회 사회환경공학부 학술제 포스터","dposter","","detail-1-s0-poster")+'</div>'
+    +'<div class="dextra"><h3'+dAttr("detail-1-s1-title")+'>'+dText("detail-1-s1-title","본선 발표자료")+'</h3><div class="dslides">'
+    +PROJECT_EXTRAS[1].slides.map(function(s,j){var caps=["표지","연구 방법 및 협업 계획","정적 정밀지도 제작 — QGIS 레이어 구축","정적 정밀지도 분석 — 주정차 어려운 지역","동적 정밀지도 제작 — 탄력적 허용주정차 실시간 반영","연구 활용 방안 — 자율주행·DRT 연계"];return '<figure style="margin:0">'+imgTag(s,"본선 발표자료 — "+caps[j],"","","detail-1-s1-img"+j)+'<figcaption class="dcap"'+dAttr("detail-1-s1-cap"+j)+'>'+dText("detail-1-s1-cap"+j,caps[j])+'</figcaption></figure>';}).join('')
+    +'</div><div class="resume profile-resume" style="margin-top:18px"><h3'+dAttr("detail-1-s1-pdf-title")+'>'+dText("detail-1-s1-pdf-title","발표자료")+'</h3><p'+dAttr("detail-1-s1-pdf-intro","margin:0;font-size:14.5px;color:rgba(255,255,255,.85);")+'>'+dText("detail-1-s1-pdf-intro","제1회 건국대학교 사회환경공학부 학술제 본선 발표자료 전체 파일입니다.")+'</p><div class="resume-actions"><button type="button" class="resumelink dpdfbtn" onclick="downloadPdf1(this)"><span class="pdfic">PDF</span><span><b>PDF</b><span class="pdfsub"'+dAttr("detail-1-s1-pdf-label")+'>'+dText("detail-1-s1-pdf-label","발표자료 PDF 내려받기 →")+'</span></span></button></div></div></div>'
+    +'<div class="dextra"><h3'+dAttr("detail-1-s2-title")+'>'+dText("detail-1-s2-title","디지털 정밀지도")+'</h3>'
+    +'<p style="margin:0 0 14px"><a class="gbtn" href="https://joey0740.github.io/gwangjin_parking_map/" target="_blank" rel="noopener"'+dAttr("detail-1-s2-link0")+'>'+dText("detail-1-s2-link0","디지털 정밀지도 바로가기 →")+'</a></p>'
     +'<div class="dmapwrap"><iframe class="dmap" src="https://joey0740.github.io/gwangjin_parking_map/" title="광진구 주정차 디지털 정밀지도" loading="lazy"></iframe></div></div>';
 }
 var POSTER2=["img:img/p02-poster1.txt@1800x1350","img:img/p02-poster2.txt@1800x1350"];
@@ -1394,25 +1411,27 @@ function extraHtml(i){
   if(i===0) return extra1Html();
   if(i===1) return extra2Html();
   var ex=PROJECT_EXTRAS[i+1]; if(!ex||!ex.sections) return "";
-  return ex.sections.map(function(sec){
+  return ex.sections.map(function(sec,si){
+    var base="detail-"+(i+1)+"-s"+si;
     return '<div class="dextra">'
-      +(sec.pdf?'':'<h3>'+esc(sec.title)+'</h3>'+(sec.intro?'<p style="color:var(--muted);margin:0 0 14px">'+esc(sec.intro)+'</p>':''))
-      +(sec.body?sec.body.map(function(t){return '<p style="margin:0 0 12px;line-height:1.75">'+esc(t)+'</p>';}).join(''):'')
-      +(sec.summary?'<div class="dsummary">'+sec.summary.map(function(s){return '<div class="scard"><span class="slabel">'+esc(s.label)+'</span><p>'+esc(s.text)+'</p></div>';}).join('')+'</div>':'')
-      +((sec.links||(sec.link?[sec.link]:[])).map(function(l){return '<p style="margin:16px 0 0"><a class="gbtn'+(l.tone?' '+l.tone:'')+'" href="'+l.href+'"'+(l.internal?'':' target="_blank" rel="noopener"')+'>'+esc(l.label)+' →</a></p>';}).join(''))
+      +(sec.pdf?'':'<h3'+dAttr(base+"-title")+'>'+dText(base+"-title",sec.title)+'</h3>'+(sec.intro?'<p'+dAttr(base+"-intro","color:var(--muted);margin:0 0 14px;")+'>'+dText(base+"-intro",sec.intro)+'</p>':''))
+      +(sec.body?sec.body.map(function(t,j){return '<p'+dAttr(base+"-body"+j,"margin:0 0 12px;line-height:1.75;")+'>'+dText(base+"-body"+j,t)+'</p>';}).join(''):'')
+      +(sec.summary?'<div class="dsummary">'+sec.summary.map(function(s,j){return '<div class="scard"><span class="slabel"'+dAttr(base+"-sum"+j+"-label")+'>'+dText(base+"-sum"+j+"-label",s.label)+'</span><p'+dAttr(base+"-sum"+j+"-text")+'>'+dText(base+"-sum"+j+"-text",s.text)+'</p></div>';}).join('')+'</div>':'')
+      +((sec.links||(sec.link?[sec.link]:[])).map(function(l,j){return '<p style="margin:16px 0 0"><a class="gbtn'+(l.tone?' '+l.tone:'')+'" href="'+l.href+'"'+(l.internal?'':' target="_blank" rel="noopener"')+dAttr(base+"-link"+j)+'>'+dText(base+"-link"+j,l.label+" →")+'</a></p>';}).join(''))
       +(sec.video?'<div class="videowrap"><iframe src="https://www.youtube.com/embed/'+sec.video+'" title="'+esc(sec.title)+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>':'')
-      +(sec.pdf?'<div class="resume profile-resume"><h3>'+esc(sec.title)+'</h3>'+(sec.intro?'<p style="margin:0;font-size:14.5px;color:rgba(255,255,255,.85)">'+esc(sec.intro)+'</p>':'')+'<div class="resume-actions"><button type="button" class="resumelink dpdfbtn" onclick="downloadPdfParts(this,\''+sec.pdf.prefix+'\','+sec.pdf.count+',\''+sec.pdf.filename+'\',\''+(sec.pdf.label||'발표자료 PDF →')+'\')"><span class="pdfic">PDF</span><span><b>PDF</b><span class="pdfsub">'+(sec.pdf.label||'발표자료 PDF →')+'</span></span></button></div></div>':'')
-      +(sec.poster?imgTag(sec.poster,sec.title,"dposter"):'')
+      +(sec.pdf?'<div class="resume profile-resume"><h3'+dAttr(base+"-title")+'>'+dText(base+"-title",sec.title)+'</h3>'+(sec.intro?'<p'+dAttr(base+"-intro","margin:0;font-size:14.5px;color:rgba(255,255,255,.85);")+'>'+dText(base+"-intro",sec.intro)+'</p>':'')+'<div class="resume-actions"><button type="button" class="resumelink dpdfbtn" onclick="downloadPdfParts(this,\''+sec.pdf.prefix+'\','+sec.pdf.count+',\''+sec.pdf.filename+'\',\''+(sec.pdf.label||'발표자료 PDF →')+'\')"><span class="pdfic">PDF</span><span><b>PDF</b><span class="pdfsub"'+dAttr(base+"-pdf-label")+'>'+dText(base+"-pdf-label",sec.pdf.label||'발표자료 PDF →')+'</span></span></button></div></div>':'')
+      +(sec.poster?imgTag(sec.poster,sec.title,"dposter","",base+"-poster"):'')
       +(sec.images?'<div class="dslides'+(sec.grid?' grid2':'')+(sec.wide?' wide':'')+'">'+sec.images.map(function(s,j){
-          return '<figure style="margin:0">'+imgTag(s,sec.title)
-            +(sec.captions&&sec.captions[j]?'<figcaption class="dcap">'+esc(sec.captions[j])+'</figcaption>':'')+'</figure>';
+          var cap=dOv(base+"-cap"+j,(sec.captions&&sec.captions[j])||"");
+          return '<figure style="margin:0">'+imgTag(s,sec.title,"","",base+"-img"+j)
+            +((cap||isEditMode())?'<figcaption class="dcap"'+dAttr(base+"-cap"+j)+'>'+esc(cap)+'</figcaption>':'')+'</figure>';
         }).join('')+'</div>':'')+'</div>';
   }).join('');
 }
 function extra2Html(){
-  return '<div class="dextra"><h3>연구포스터</h3><div class="dposterwrap">'+POSTER2.map(function(s,i){return imgTag(s,"Z VALLEY 연구포스터 "+(i===0?"상단":"하단"));}).join('')+'</div></div>'
-    +'<div class="dextra"><h3>답사 보고서</h3><p style="color:var(--muted);margin:0 0 14px">프로젝트 전 구로디지털단지역 일대를 답사하며 작성한 사이트 분석 보고서의 핵심 페이지입니다.</p><div class="dslides">'
-    +REPORT2.map(function(r){return '<figure style="margin:0">'+imgTag(r.src,"답사 보고서 — "+r.cap)+'<figcaption class="dcap">'+r.cap+'</figcaption></figure>';}).join('')
+  return '<div class="dextra"><h3'+dAttr("detail-2-s0-title")+'>'+dText("detail-2-s0-title","연구포스터")+'</h3><div class="dposterwrap">'+POSTER2.map(function(s,i){return imgTag(s,"Z VALLEY 연구포스터 "+(i===0?"상단":"하단"),"","","detail-2-s0-img"+i);}).join('')+'</div></div>'
+    +'<div class="dextra"><h3'+dAttr("detail-2-s1-title")+'>'+dText("detail-2-s1-title","답사 보고서")+'</h3><p'+dAttr("detail-2-s1-intro","color:var(--muted);margin:0 0 14px;")+'>'+dText("detail-2-s1-intro","프로젝트 전 구로디지털단지역 일대를 답사하며 작성한 사이트 분석 보고서의 핵심 페이지입니다.")+'</p><div class="dslides">'
+    +REPORT2.map(function(r,j){return '<figure style="margin:0">'+imgTag(r.src,"답사 보고서 — "+r.cap,"","","detail-2-s1-img"+j)+'<figcaption class="dcap"'+dAttr("detail-2-s1-cap"+j)+'>'+dText("detail-2-s1-cap"+j,r.cap)+'</figcaption></figure>';}).join('')
     +'</div></div>';
 }
 function renderDetail(i){
@@ -1420,21 +1439,21 @@ function renderDetail(i){
   detailIndex=i;
   var prev=PROJECTS[i-1], next=PROJECTS[i+1];
   detail.innerHTML='<div class="dtop"><button type="button" class="dback" id="dback">← 목록으로</button>'
-    +'<span class="dcat">'+CATNAME[p.c]+'</span>'
+    +'<span class="dcat" data-edit-id="proj-cat-'+p.c+'">'+esc(CATNAME[p.c])+'</span>'
     +'<span class="dnum">'+String(i+1).padStart(2,"0")+' / '+PROJECTS.length+'</span></div>'
     +'<div class="dwrap">'
     +'<div class="dthumb '+(p.img?'':p.t+' noimg')+'">'
-    +(p.img?imgTag(p.img,p.title,"",p.c==="insight"?"object-position:center top":""):ICONS[p.icon])
+    +(p.img?imgTag(p.img,p.title,"",p.c==="insight"?"object-position:center top":"",null,' data-detail-thumb="'+i+'"'):ICONS[p.icon])
     +'</div>'
-    +'<h2>'+esc(p.title)+'</h2>'
-    +(p.award?'<div class="daward">'+esc(p.award)+'</div>':'')
-    +(p.tags&&p.tags.length?'<div class="dtags">'+tagChips(p)+'</div>':'')
+    +'<h2 data-edit-id="proj-'+(i+1)+'-title">'+esc(p.title)+'</h2>'
+    +(p.award?'<div class="daward" data-edit-id="proj-'+(i+1)+'-award">'+esc(p.award)+'</div>':'')
+    +(p.tags&&p.tags.length?'<div class="dtags">'+tagChips(p,i)+'</div>':'')
     +((p.period||p.tools||p.role||p.team)?'<dl class="dmeta">'
-      +metaItem(UI.period,p.period)+metaItem(UI.tools,p.tools)
-      +metaItem(UI.team,/^\d+$/.test(p.team||"")?p.team+"명":p.team)
-      +metaItem(UI.role,p.role,'wide')
+      +metaItem(UI.period,p.period,null,"proj-"+(i+1)+"-period")+metaItem(UI.tools,p.tools,null,"proj-"+(i+1)+"-tools")
+      +metaItem(UI.team,/^\d+$/.test(p.team||"")?p.team+"명":p.team,null,"proj-"+(i+1)+"-team")
+      +metaItem(UI.role,p.role,'wide',"proj-"+(i+1)+"-role")
       +'</dl>':'')
-    +'<p class="ddesc">'+esc(p.desc)+'</p>'
+    +'<p class="ddesc" data-edit-id="proj-'+(i+1)+'-desc">'+esc(p.desc)+'</p>'
     +extraHtml(i)
     +(p.video?'<div class="videowrap"><iframe src="https://www.youtube.com/embed/'+p.video+'?start=43" title="YouTube" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>':'')
     +'<div class="dnav">'
@@ -1600,7 +1619,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
       });
     }); }
     if(c._images){ Object.keys(c._images).forEach(function(id){
-      document.querySelectorAll('[data-img-id="'+id+'"]').forEach(function(el){ el.src=c._images[id]; });
+      document.querySelectorAll('[data-img-id="'+id+'"]').forEach(function(el){ el.dataset.imgOverride="1"; el.src=c._images[id]; });
     }); }
     if(c._projects){ Object.keys(c._projects).forEach(function(k){
       var p=PROJECTS[+k]; if(!p) return;
@@ -1667,6 +1686,9 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
   +"[data-edit-id]{outline:1px dashed rgba(22,68,214,.45);outline-offset:2px;cursor:text}"
   +"[data-edit-id].sel{outline:2px solid #1644D6}"
   +"img[data-img-id]{outline:2px dashed rgba(0,145,90,.6);outline-offset:-2px;cursor:pointer}"
+  +"img[data-detail-thumb]{outline:2px dashed rgba(230,126,34,.7);outline-offset:-2px;cursor:pointer}"
+  +".pdetail .dcap:empty{min-height:20px}"
+  +"#projpanel .detailbtn{background:#e8f5ee;color:#00703e}"
   +".pcard{outline:2px dashed rgba(230,126,34,.55);outline-offset:-2px}"
   +"#projpanel{position:fixed;inset:0;z-index:10000;background:rgba(10,18,36,.55);display:none;align-items:center;justify-content:center;padding:16px}"
   +"#projpanel .box{background:#fff;color:#14213d;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:20px}"
@@ -1686,10 +1708,12 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
     +'<button id="eb-token">토큰</button>'
     +'<button id="eb-save" class="primary">저장</button>'
     +'<button id="eb-exit">종료</button>'
-    +'<span class="msg" id="eb-msg">글자·사진·프로젝트 카드를 클릭해 수정하세요</span>';
+    +'<span class="msg" id="eb-msg">글자·사진·프로젝트 카드를 클릭해 수정하세요 · 상세 페이지는 카드 패널의 \'상세 페이지 편집\'으로</span>';
   document.body.appendChild(bar);
   var msg=document.getElementById("eb-msg");
-  function setMsg(t){ msg.textContent=t; }
+  function fitDetail(){ var pd=document.getElementById("pdetail"); if(pd) pd.style.top=bar.offsetHeight+"px"; }
+  fitDetail(); window.addEventListener("resize",fitDetail);
+  function setMsg(t){ msg.textContent=t; fitDetail(); }
   function markDirty(){ dirty=true; setMsg("저장되지 않은 변경이 있어요 — 저장을 눌러주세요"); }
   window.addEventListener("beforeunload",function(e){ if(dirty){ e.preventDefault(); e.returnValue=""; } });
 
@@ -1738,6 +1762,12 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
   /* 텍스트 인라인 편집 */
   document.addEventListener("click",function(e){
     if(e.target.closest("#editbar")||e.target.closest("#projpanel")) return;
+    var th=e.target.closest("img[data-detail-thumb]");
+    if(th){ e.preventDefault(); e.stopPropagation();
+      var ti=+th.getAttribute("data-detail-thumb");
+      pickImage(function(data){ th.src=data; th.dataset.imgOverride="1"; PROJECTS[ti].img=data;
+        var o=changes.projects[ti]||{}; o.img=data; changes.projects[ti]=o; markDirty(); });
+      return; }
     var card=e.target.closest(".pcard");
     if(card){ e.preventDefault(); e.stopPropagation(); openPanel(+card.dataset.i); return; }
     var img=e.target.closest("img[data-img-id]");
@@ -1745,7 +1775,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
     var el=e.target.closest("[data-edit-id]");
     if(el){
       if(el.closest("[data-count]")){ setMsg("통계 숫자는 자동 카운트업이라 편집할 수 없어요"); return; }
-      e.preventDefault();
+      e.preventDefault(); e.stopPropagation(); /* PDF 버튼·링크 라벨 편집 시 다운로드/이동 방지 */
       select(el);
       el.contentEditable="true"; el.focus();
     }
@@ -1756,7 +1786,16 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
       el.contentEditable="false";
       var id=el.getAttribute("data-edit-id");
       var val=el.textContent.replace(/\s+$/,"").replace(/^\s+/,"");
-      changes.texts[id]=val; markDirty();
+      changes.texts[id]=val;
+      var pm=id.match(/^proj-(\d+)-(title|award|tools|team|role|period|desc)$/);
+      if(pm&&PROJECTS[+pm[1]-1]){
+        var v=pm[2]==="team"?val.replace(/^(\d+)명$/,"$1"):val;
+        PROJECTS[+pm[1]-1][pm[2]]=v; changes.texts[id]=v;
+        var o=changes.projects[+pm[1]-1]||{}; o[pm[2]]=v; changes.projects[+pm[1]-1]=o;
+      }
+      var cm=id.match(/^proj-cat-(action|seminar|insight)$/);
+      if(cm) CATNAME[cm[1]]=val;
+      markDirty();
     }
   });
   document.addEventListener("keydown",function(e){
@@ -1788,7 +1827,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
   var panel=document.createElement("div"); panel.id="projpanel";
   panel.innerHTML='<div class="box"><h3 style="margin:0">프로젝트 편집</h3><div id="pp-fields"></div>'
     +'<label>썸네일 교체</label><input type="file" id="pp-img" accept="image/*">'
-    +'<div class="row"><button class="cancel" id="pp-cancel">취소</button><button class="apply" id="pp-apply">적용</button></div></div>';
+    +'<div class="row"><button class="cancel" id="pp-cancel">취소</button><button class="detailbtn" id="pp-detail">상세 페이지 편집</button><button class="apply" id="pp-apply">적용</button></div></div>';
   document.body.appendChild(panel);
   var ppIndex=null, ppImg=null;
   var FIELDS=[["title","제목"],["award","수상·출품 줄"],["desc","설명"],["period","기간"],["tools","사용툴"],["role","역할"],["team","인원"]];
@@ -1819,6 +1858,12 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
     im.src=url;
   });
   document.getElementById("pp-cancel").onclick=function(){ panel.style.display="none"; };
+  document.getElementById("pp-detail").onclick=function(){
+    var i=ppIndex;
+    document.getElementById("pp-apply").click(); /* 패널 수정분 먼저 반영 */
+    location.hash="#project-"+(i+1);
+    setMsg("상세 페이지 편집 중 — 글자·사진을 클릭해 수정하고 저장을 누르세요");
+  };
   document.getElementById("pp-apply").onclick=function(){
     var i=ppIndex, o=changes.projects[i]||{};
     FIELDS.forEach(function(f){
