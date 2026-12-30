@@ -407,6 +407,9 @@ section,.hero{scroll-margin-top:70px}
 .vcard{display:flex;align-items:center}
 .feature .art .pin{padding-left:.3em}
 .tl li:last-child{padding-bottom:2px}
+.tl li.cgroup{padding:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.tl li.cgroup::before{display:none}
+.tl li.cgroup2{margin-top:4px}
 .modal .meta:empty{display:none}
 .modal .mthumb.noimg{height:140px}
 .modal .mbody .gbtn{max-width:100%}
@@ -596,7 +599,9 @@ html[data-theme="dark"] .modal .closebar{background:rgba(17,31,54,.96)}
 html[data-theme="dark"] .modal .close{background:#1b2f4d;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.4)}
 html[data-theme="dark"] .modal .mdesc{color:#c3d0e4}
 html[data-theme="dark"] footer{background:#081020;border-top:1px solid var(--line)}
-@media(max-width:640px){html[data-theme="dark"] .navlinks{background:#0f1e36;box-shadow:0 18px 30px rgba(0,0,0,.4)}}
+@media(max-width:640px){html[data-theme="dark"] .navlinks{background:#0f1e36;box-shadow:0 18px 30px rgba(0,0,0,.4)}
+html[data-theme="dark"] [data-edit-id="introduce-156"]{color:var(--ink)!important}
+html[data-theme="dark"] img[data-imgfile],html[data-theme="dark"] .pdetail .dextra img,html[data-theme="dark"] .pdetail .dmapwrap{background:#16263f}}
 </style>
 </head>
 <body>
@@ -746,9 +751,11 @@ html[data-theme="dark"] footer{background:#081020;border-top:1px solid var(--lin
       <div class="card tl reveal">
         <h3><span class="dot"></span><span data-edit-id="introduce-131">Careers </span><span style="font-size:15px;color:var(--muted);font-weight:600" data-edit-id="introduce-236">경력</span></h3>
         <ul>
+          <li class="cgroup"><span data-edit-id="introduce-245">학회 활동</span></li>
           <li><div class="date" data-edit-id="introduce-132">2026 –</div><div class="award-head career-head"><span class="what" data-edit-id="introduce-133">대한국토‧도시계획학회 (Korea Planning Association)</span><span class="rank career-role" data-edit-id="introduce-237">준회원 (Associate Member)</span></div></li>
-          <li><div class="date" data-edit-id="introduce-134">2024 –</div><div class="award-head career-head"><span class="what" data-edit-id="introduce-135">한국도시설계학회 (Urban Design Institute of Korea)</span><span class="rank career-role" data-edit-id="introduce-238">준회원 (Associate Member)</span></div></li>
           <li><div class="date" data-edit-id="introduce-136">2025 –</div><div class="award-head career-head"><span class="what" data-edit-id="introduce-137">대한토목학회 (Korean Society of Civil Engineers)</span><span class="rank career-role" data-edit-id="introduce-239">학생회원 (Student Member)</span></div></li>
+          <li><div class="date" data-edit-id="introduce-134">2024 –</div><div class="award-head career-head"><span class="what" data-edit-id="introduce-135">한국도시설계학회 (Urban Design Institute of Korea)</span><span class="rank career-role" data-edit-id="introduce-238">준회원 (Associate Member)</span></div></li>
+          <li class="cgroup cgroup2"><span data-edit-id="introduce-246">교내·공공 활동</span></li>
           <li><div class="date" data-edit-id="introduce-138">2025</div><div class="award-head career-head"><span class="what" data-edit-id="introduce-139">건국대학교 사회환경공학부 제8대 학생회 푸름</span><span class="rank career-role" data-edit-id="introduce-240">소통복지국 국원 (Member, Communication &amp; Welfare Department)</span></div></li>
           <li><div class="date" data-edit-id="introduce-140">2024</div><div class="award-head career-head"><span class="what" data-edit-id="introduce-141">성남시</span><span class="rank career-role" data-edit-id="introduce-241">일일 명예 성남시장 (Honorary Mayor of Seongnam City for a day)</span></div></li>
           <li><div class="date" data-edit-id="introduce-142">2021.03 – 2024.02</div><div class="award-head career-head"><span class="what" data-edit-id="introduce-143">한민고등학교 공식 학교 홍보대사 한얼</span><span class="rank career-role" data-edit-id="introduce-242">부기장 (Vice Leader)</span></div></li>
@@ -808,7 +815,7 @@ html[data-theme="dark"] footer{background:#081020;border-top:1px solid var(--lin
       <ul>
         <li><div class="date" data-edit-id="projects-47">2026.02.27. – 2026.02.28. (800분)</div><div class="what" data-edit-id="projects-48">도시설계와 Physical AI</div><div class="desc" data-edit-id="projects-49">한국도시설계학회 / 2026 동계 UD Camp</div></li>
         <li><div class="date" data-edit-id="projects-50">2026.02.09. – 2026.02.10. (2일)</div><div class="what" data-edit-id="projects-51">2026학년도 에코업 혁신융합사업단 프리스쿨</div><div class="desc" data-edit-id="projects-52">혁신융합대학 에너지신사업 사업단 / 신재생에너지 공정 이론 및 실습교육과정</div></li>
-        <li><div class="date" data-edit-id="projects-53">2026.01.26. – 2026.01.31. (6일)</div><div class="what" data-edit-id="projects-54">2026 EcoFlow 2.0 in Hongkong</div><div class="desc" data-edit-id="projects-55">건국대학교 에코업혁신융합대학 / Eco-Up Consortium</div></li>
+        <li><div class="date" data-edit-id="projects-53">2026.01.26. – 2026.01.31. (6일)</div><div class="what" data-edit-id="projects-54">2026 EcoFlow 2.0 in HongKong</div><div class="desc" data-edit-id="projects-55">건국대학교 에코업혁신융합대학 / Eco-Up Consortium</div></li>
         <li><div class="date" data-edit-id="projects-56">2025.08.29. – 2025.08.30. (800분)</div><div class="what" data-edit-id="projects-57">도시설계와 AI</div><div class="desc" data-edit-id="projects-58">한국도시설계학회 / 2025 하계 UD Camp</div></li>
         <li><div class="date" data-edit-id="projects-59">2025.07.29. – 2025.08.01. (4일)</div><div class="what" data-edit-id="projects-60">2025 EcoFlow Japan (Osaka)</div><div class="desc" data-edit-id="projects-61">건국대학교 에코업혁신융합대학 / Sewage Works 2025</div></li>
         <li><div class="date" data-edit-id="projects-63">2025.01.02. – 2025.01.08. (555분)</div><div class="what" data-edit-id="projects-64">GIS 개론</div><div class="desc" data-edit-id="projects-65">목포대학교 / KOCW · 이재빈 교수</div></li>
@@ -1346,7 +1353,7 @@ var REPORT2=[{src:"img:img/p02-report1.txt@1500x2121",cap:"서론 · 사이트 �
    이미지 기준: 문서·발표자료는 읽을 수 있는 고해상도(가로 1500~1920px, 품질 85)로
    img/*.txt 외부 파일에 넣고 "img:img/파일.txt@가로x세로" 참조로 연결합니다. 자세한 규칙은 README 참고. */
 var PROJECT_EXTRAS={
-1:{poster:"img:img/p01-poster.txt@443x659",slides:["img:img/p01-slide1.txt@1920x1080", "img:img/p01-slide2.txt@1920x1080", "img:img/p01-slide3.txt@1920x1080", "img:img/p01-slide4.txt@1920x1080", "img:img/p01-slide5.txt@1920x1080", "img:img/p01-slide6.txt@1920x1080"]},
+1:{poster:"img:img/p01-poster-hd2.txt@1329x1977",slides:["img:img/p01-slide1.txt@1920x1080", "img:img/p01-slide2.txt@1920x1080", "img:img/p01-slide3.txt@1920x1080", "img:img/p01-slide4.txt@1920x1080", "img:img/p01-slide5.txt@1920x1080", "img:img/p01-slide6.txt@1920x1080"]},
 2:{poster:POSTER2,report:REPORT2},
 3:{"sections": [{"id": "proposal", "title": "공모전 제안서", "intro": "2025 성남시 공공데이터 활용·분석 아이디어 공모전에 제출한 제안서의 핵심 페이지입니다.", "images": ["img:img/p03-doc1.txt@1500x2119", "img:img/p03-doc2.txt@1500x2119", "img:img/p03-doc3.txt@1500x2119", "img:img/p03-doc4.txt@1500x2119", "img:img/p03-doc5.txt@1500x2119"], "captions": ["참가자 정보 및 제안서 요약", "배경 및 성남시 교통량 유입지역 현황 분석", "성남시 도로 소통 현황 분석", "대왕판교로·시흥사거리 입체교차로 제안", "야탑·서현 직결 버스 노선 제안"]}]},
 4:{sections:[{id:"video",title:"프로젝트 영상",intro:"스마트 원형교차로 빗물처리 모델의 설계 과정과 작동 원리를 담은 영상입니다.",video:"5xTHx-zjfq8"}]},
