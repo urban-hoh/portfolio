@@ -310,6 +310,24 @@ p,li,dd,td{text-align:left}
 .ccard{padding:22px 18px}
 .ccard svg{width:40px;height:40px;margin-bottom:10px}
 .ccard p{word-break:keep-all;overflow-wrap:break-word;font-size:14px}
+/* contacts: full-width horizontal bars */
+.contact-grid{grid-template-columns:1fr;gap:16px}
+.ccard{display:grid;grid-template-columns:56px 180px 1fr;align-items:center;gap:22px;padding:24px 32px;text-align:left}
+.ccard:hover{transform:translateY(-3px)}
+.ccard svg{width:44px;height:44px;margin:0;justify-self:center}
+.ccard h3{font-size:21px}
+.ccard p{text-align:left;font-size:15px}
+@media(max-width:900px){
+  .contact-grid{grid-template-columns:1fr}
+  .contact-grid .ccard:last-child{grid-column:auto}
+  .ccard{grid-template-columns:48px 140px 1fr;gap:18px;padding:20px 24px}
+}
+@media(max-width:640px){
+  .ccard{grid-template-columns:40px 1fr;gap:3px 16px;padding:18px 20px}
+  .ccard svg{width:36px;height:36px;grid-row:span 2}
+  .ccard h3{font-size:18px}
+  .ccard p{grid-column:2;font-size:14px}
+}
 .icard{padding:18px 14px}
 .icard .ic{font-size:30px;margin-bottom:6px}
 .feature .art h3{white-space:nowrap;font-size:clamp(30px,8vw,44px)}
