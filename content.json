@@ -173,8 +173,6 @@
  "introduce-159": "답사 장소",
  "introduce-160": "121",
  "introduce-161": "답사 기록",
- "introduce-162": "8",
- "introduce-163": "카테고리",
  "introduce-164": "답사 지도 열기",
  "introduce-165": "→",
  "projects-1": "PROJECTS",
@@ -530,9 +528,6 @@
    "fontSize": "15px"
   },
   "introduce-161": {
-   "fontSize": "15px"
-  },
-  "introduce-163": {
    "fontSize": "15px"
   },
   "introduce-164": {
