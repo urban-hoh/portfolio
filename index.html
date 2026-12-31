@@ -217,7 +217,7 @@ footer{background:#0d1b3e;color:#c9d8f5;padding:56px 0 34px}
 .pdetail .dnum{margin-left:auto;font-weight:800;font-style:italic;color:var(--muted)}
 .pdetail .dwrap{flex:1 1 auto;overflow-y:auto;width:100%;max-width:860px;margin:0 auto;padding:14px 22px 70px;box-sizing:border-box}
 .pdetail .dthumb{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;background:#eef4fc;border:1px solid var(--line)}
-.pdetail .dthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pdetail .dthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%}
 .pdetail .dthumb.noimg{aspect-ratio:auto;height:240px;border:0}
 .pdetail .dthumb svg{width:96px;height:96px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
 .pdetail h2{font-size:clamp(25px,4.4vw,36px);line-height:1.35;margin:26px 0 10px;word-break:keep-all;overflow-wrap:anywhere}
@@ -564,7 +564,7 @@ section,.hero{scroll-margin-top:64px}
 #pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin-left:auto;margin-right:auto}
 .pcard .thumb{height:auto;aspect-ratio:4/3}
 .pcard .thumb:has(img.pimg){background:#eef4fc}
-.pcard .thumb img.pimg{object-fit:contain;object-position:center}
+.pcard .thumb img.pimg{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 50%}
 .pcard .thumb svg{width:56px;height:56px}
 .pbody{padding:16px 18px 18px;gap:6px}
 .pbody .cat{font-size:11px;min-height:0}
@@ -933,7 +933,7 @@ var PROJECTS = [
   "period": "2025.06.30.-2025.11.12.",
   "desc": "「스마트시티 도로 정보를 활용한 주정차 가능구역 분석과 디지털 정밀지도 구축」을 주제로 팀장으로서 팀원과 연구를 수행하며, 국내 최초의 디지털 정밀지도를 개발함. QGIS를 활용하여 도로시설, 표지 정보, 주정차 가능 여부 등을 담은 정적 정밀지도를 제작함. 이후 시간과 변동되는 정보를 반영한 동적 정밀지도로 발전시키고 웹에 반출하여 상용화함.",
   "link": "https://little-sky-ec3.notion.site/3093a55a583d80d3b016c09eca2399ff",
-  "img": "img:img/thumb01-hd.txt@760x570"
+  "img": "img:img/thumb01-center.txt@980x735"
  },
  {
   "c": "action",
@@ -978,7 +978,7 @@ var PROJECTS = [
   "period": "2025.04.30.-2025.07.22.",
   "desc": "「도심 침수 예방을 위한 스마트 원형교차로 빗물처리 모델」을 주제로 팀 프로젝트를 수행함. 집중호우 시 교차로 침수 문제를 해결하기 위해 원형교차로 중앙섬 저류 및 지연방류 시스템을 설계하고 Civil 3D로 모델링함.",
   "link": "https://little-sky-ec3.notion.site/3093a55a583d80dda82ec0d99a957b59",
-  "img": "img:img/thumb04.txt@640x488"
+  "img": "img:img/thumb04-center.txt@651x488"
  },
  {
   "c": "action",
@@ -993,7 +993,7 @@ var PROJECTS = [
   "period": "2024.03.16.-2024.08.16.",
   "desc": "노년층 1인 가구 증가에 대응한 돈의동 쪽방촌 개선 아이디어를 구상함. 지역 고유의 색채와 숨은 로컬 공간을 반영하고, 기존 주민과 역사적 지역성이 공존하는 '메가로컬러(Mega+Local+Color)' 거주지를 제안함. 기존 주민이 내부 커뮤니티 프로그램 운영에 참여할 수 있도록 계획해 외부 유입과 상생을 유도하고, 경제성을 확보해 지속가능한 거주지 개선이 이루어질 수 있도록 설계함.",
   "link": "https://little-sky-ec3.notion.site/Diverse-City-Project-30b3a55a583d804aa360cfeff77429b6",
-  "img": "img:img/thumb05-hd.txt@800x600"
+  "img": "img:img/thumb05-center.txt@1093x820"
  },
  {
   "c": "action",
@@ -1053,7 +1053,7 @@ var PROJECTS = [
   "period": "",
   "desc": "성남시 탄천종합운동장의 비경기일 활용 저하 문제를 대상으로, 탄천 연계형 수변 스포츠, 스마트 공원 복합공간 재구성 방안을 제안함. 성남도시개발공사(ISDC) 일일 인턴으로서 업무 보고를 청취한 뒤 탄천종합운동장 일부 시설을 살피며 주민들의 민원에 대응함.",
   "link": "https://little-sky-ec3.notion.site/activity-urbanhoh",
-  "img": "img:img/thumb09.txt@1200x920"
+  "img": "img:img/thumb09-center.txt@1200x900"
  },
  {
   "c": "seminar",
@@ -1068,7 +1068,7 @@ var PROJECTS = [
   "period": "",
   "desc": "성수동 젠트리피케이션 사례를 바탕으로, 공간의 물리적 변화뿐만 아니라 사람들의 공간 전유가 도시를 변화시키기 때문에 미래 서울이 시민 참여와 소통 공간을 바탕으로 발전돼야 할 것이라고 응답함.",
   "link": "https://little-sky-ec3.notion.site/activity-urbanhoh",
-  "img": "img:img/thumb10-hd.txt@1200x675",
+  "img": "img:img/thumb10-center.txt@1200x900",
   "video": "-o8qm8nW3Rk"
  },
  {
@@ -1084,7 +1084,7 @@ var PROJECTS = [
   "period": "",
   "desc": "도시관측챌린지 초대 구성원으로서 도시를 관측·해석하는 글을 통해 공간의 유동화와 가상공간의 도시적 가능성을 탐구함. 다양한 전공의 전문가들과 도시에 대한 각자의 시선을 공유하고 인사이트를 발견함.",
   "link": "https://little-sky-ec3.notion.site/activity-urbanhoh",
-  "img": "img:img/thumb11.txt@1200x848"
+  "img": "img:img/thumb11-center.txt@1200x900"
  },
  {
   "c": "seminar",
@@ -1144,7 +1144,7 @@ var PROJECTS = [
   "period": "",
   "desc": "한국연구재단 한국학술지인용색인(KCI) 등재 학술지 한국도로교통공단 2026년 교통안전연구(제45권 제1호) 논문 주저자(제1저자) 투고",
   "link": "https://little-sky-ec3.notion.site/study-urbanhoh",
-  "img": "img:img/thumb15-paper.txt@1440x939"
+  "img": "img:img/thumb15-center.txt@1200x900"
  },
  {
   "c": "insight",
@@ -1174,7 +1174,7 @@ var PROJECTS = [
   "period": "2026",
   "desc": "기존 매립형 LED 바닥 신호등의 위험성과 경제적 비효율성을 구체적으로 지적하고 그 대안으로 홍콩에서 사용 중인 천장 장착형 투사 신호등 모델을 성남시 및 대한민국 경찰청에 시정 정책으로 제안함.",
   "link": "https://little-sky-ec3.notion.site/study-urbanhoh",
-  "img": "img:img/thumb17-report.txt@1200x900"
+  "img": "img:img/thumb17-center.txt@1200x900"
  },
  {
   "c": "insight",
@@ -1429,7 +1429,7 @@ function renderDetail(i){
     +'<span class="dnum">'+String(i+1).padStart(2,"0")+' / '+PROJECTS.length+'</span></div>'
     +'<div class="dwrap">'
     +'<div class="dthumb '+(p.img?'':p.t+' noimg')+'">'
-    +(p.img?imgTag(p.img,p.title,"",p.c==="insight"?"object-position:center top":"",null,' data-detail-thumb="'+i+'"'):ICONS[p.icon])
+    +(p.img?imgTag(p.img,p.title,"","object-position:50% 50%",null,' data-detail-thumb="'+i+'"'):ICONS[p.icon])
     +'</div>'
     +'<h2 data-edit-id="proj-'+(i+1)+'-title">'+esc(p.title)+'</h2>'
     +(p.award?'<div class="daward" data-edit-id="proj-'+(i+1)+'-award">'+esc(p.award)+'</div>':'')
