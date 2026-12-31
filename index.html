@@ -149,6 +149,7 @@ footer{background:#0d1b3e;color:#c9d8f5;padding:56px 0 34px}
 .sitemap a{display:block;padding:5px 0;opacity:.85;transition:.2s}
 .sitemap a:hover{opacity:1;color:#fff;transform:translateX(3px)}
 .copy{border-top:1px solid rgba(255,255,255,.15);padding-top:22px;text-align:center;font-size:14px;opacity:.8}
+.updated{text-align:center;font-size:13px;opacity:.65;margin-top:8px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:900px){
@@ -592,6 +593,13 @@ section,.hero{scroll-margin-top:64px}
 .psearch input:hover{border-color:var(--blue1)}
 .psearch input:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 4px rgba(79,195,247,.22)}
 .pempty{max-width:880px;margin:0 auto 8px;text-align:center;color:var(--muted);font-weight:600;padding:34px 16px}
+.featured-badge{position:absolute;right:12px;top:10px;z-index:2;padding:4px 10px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(22,68,214,.94);color:#fff;font-size:12px;font-weight:800;line-height:1.2;box-shadow:0 4px 14px rgba(21,101,192,.28)}
+.ptogglewrap{text-align:center;margin:28px 0 4px}
+.ptoggle{padding:12px 24px;border:2px solid var(--blue2);border-radius:999px;background:#fff;color:var(--blue2);font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.ptoggle:hover{background:var(--blue2);color:#fff;box-shadow:0 8px 20px rgba(21,101,192,.24);transform:translateY(-1px)}
+html[data-theme="dark"] .ptoggle{background:#111f36;border-color:#8fc1f7;color:#8fc1f7}
+html[data-theme="dark"] .ptoggle:hover{background:#8fc1f7;color:#0b1526;box-shadow:0 8px 20px rgba(143,193,247,.2)}
+@media(max-width:640px){.featured-badge{right:8px;top:8px;padding:3px 8px;font-size:11px}.ptogglewrap{margin-top:22px}.ptoggle{padding:11px 20px;font-size:14px}}
 html[data-theme="dark"] .psearch input{background:#111f36;border-color:#2b4a73;color:var(--ink)}
 html[data-theme="dark"] .psearch input:focus{border-color:#8fc1f7;box-shadow:0 0 0 4px rgba(143,193,247,.18)}
 /* theme toggle + dark mode */
@@ -829,6 +837,7 @@ html[data-theme="dark"] img[data-img-id="img-8"],html[data-theme="dark"] img[dat
       <button class="tab" data-f="insight" data-edit-id="projects-16">Publication &amp; Insight</button>
     </div></div>
     <div class="grid" id="pgrid"></div>
+    <div class="ptogglewrap" id="ptogglewrap"><button class="ptoggle" id="ptoggle" type="button" aria-expanded="false" aria-controls="pgrid">프로젝트 17개 더 보기</button></div>
     <div class="pempty" id="pempty" hidden>검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</div>
 
     <h3 class="subhead"><span data-edit-id="projects-17">Other Experiences </span><span style="font-size:15px;color:var(--muted);font-weight:600" data-edit-id="projects-62">기타 경험</span></h3>
@@ -904,6 +913,7 @@ html[data-theme="dark"] img[data-img-id="img-8"],html[data-theme="dark"] img[dat
       </div>
     </div>
     <div class="copy" data-edit-id="footer-18">© 2026 이호선 (Ho-Seon Lee) · urban_hoh — 사람들의 삶을 담는, 지속가능한 도시</div>
+    <div class="updated" data-edit-id="footer-20">마지막 업데이트 2026.12</div>
   </div>
 </footer>
 
@@ -1278,21 +1288,26 @@ document.addEventListener("click",function(e){
     fetchImg(img.dataset.imgfile).then(function(src){openLightbox(src,img.alt);});
   }else if(img.src){ openLightbox(img.src,img.alt); }
 });
+var FEATURED_PROJECTS=[14,0,11]; /* 15번 논문 · 1번 학술제 · 12번 EcoFlow */
+var projectsExpanded=false;
 function render(filter){
   var prevCat = null, visible = 0;
   var searchEl = document.getElementById("psearch");
   var terms = (searchEl ? searchEl.value : "").trim().toLowerCase().split(/\s+/).filter(Boolean);
-  grid.innerHTML = PROJECTS.map(function(p,i){
+  var collapsed = filter==="all" && terms.length===0 && !projectsExpanded && !isEditMode();
+  var order = collapsed ? FEATURED_PROJECTS.slice() : PROJECTS.map(function(_,i){ return i; });
+  grid.innerHTML = order.map(function(i){
+    var p = PROJECTS[i];
     var hay = ((p.title||"")+" "+(p.desc||"")).toLowerCase();
-    var show = (filter==="all" || p.c===filter) && terms.every(function(t){ return hay.indexOf(t)!==-1; });
+    var show = collapsed || ((filter==="all" || p.c===filter) && terms.every(function(t){ return hay.indexOf(t)!==-1; }));
     if(show) visible++;
     var divider = "";
-    if(show && filter==="all" && p.c!==prevCat){
+    if(show && !collapsed && filter==="all" && p.c!==prevCat){
       divider = '<div class="pdivider" aria-hidden="true"><span>'+CATNAME[p.c]+'</span></div>';
       prevCat = p.c;
     }
     return divider + '<article class="card pcard'+(show?"":" hide")+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(p.title)+' 상세 보기">'
-      + '<div class="thumb '+p.t+'">'+(p.img?imgTag(p.img,p.title,"pimg"):ICONS[p.icon])+'<span class="num">'+String(i+1).padStart(2,"0")+'</span></div>'
+      + '<div class="thumb '+p.t+'">'+(p.img?imgTag(p.img,p.title,"pimg"):ICONS[p.icon])+'<span class="num">'+String(i+1).padStart(2,"0")+'</span>'+(FEATURED_PROJECTS.indexOf(i)!==-1?'<span class="featured-badge">대표</span>':'')+'</div>'
       + '<div class="pbody"><span class="cat">'+CATNAME[p.c]+'</span>'
       + '<h3>'+esc(p.title)+'</h3>'
       + (p.award?'<div class="award">'+esc(p.award)+'</div>':'')
@@ -1300,11 +1315,27 @@ function render(filter){
   }).join("");
   var emptyEl = document.getElementById("pempty");
   if(emptyEl) emptyEl.hidden = visible!==0;
+  var toggleWrap = document.getElementById("ptogglewrap"), toggle = document.getElementById("ptoggle");
+  if(toggleWrap && toggle){
+    toggleWrap.hidden = !(filter==="all" && terms.length===0 && !isEditMode());
+    toggle.textContent = projectsExpanded ? "프로젝트 접기" : "프로젝트 "+(PROJECTS.length-FEATURED_PROJECTS.length)+"개 더 보기";
+    toggle.setAttribute("aria-expanded", projectsExpanded ? "true" : "false");
+  }
   watchImgs(grid);
 }
 /* project detail page (hash routing: #project-N) */
 var detail=document.getElementById("pdetail");
 var detailIndex=-1, detailFromList=false, lastFocus=null;
+var baseDocTitle=document.title;
+function syncDocTitle(){
+  document.title=(!detail.hidden&&detailIndex>=0&&PROJECTS[detailIndex])
+    ? PROJECTS[detailIndex].title+" | urban_hoh"
+    : baseDocTitle;
+}
+window.__setBaseDocTitle=function(title){
+  if(title) baseDocTitle=title;
+  syncDocTitle();
+};
 function metaItem(label,val,cls,editId){return val?'<div'+(cls?' class="'+cls+'"':'')+'><dt>'+label+'</dt><dd'+(editId?dAttr(editId):'')+'>'+esc(val)+'</dd></div>':'';}
 function isEditMode(){return new URLSearchParams(location.search).get("edit")==="1";}
 /* 상세 페이지 텍스트 오버라이드: content.json 평면 키 detail-N-... (편집 모드에서 클릭 수정, _styles 스타일도 함께 적용) */
@@ -1445,6 +1476,7 @@ function openDetail(i){
   if(detail.hidden){ lastFocus=document.activeElement; }
   renderDetail(i);
   detail.hidden=false;
+  syncDocTitle();
   detail.scrollTop=0;
   document.body.style.overflow="hidden";
   var b=document.getElementById("dback"); if(b) b.focus({preventScroll:true});
@@ -1452,6 +1484,7 @@ function openDetail(i){
 function closeDetail(){
   if(detail.hidden) return;
   detail.hidden=true; detail.innerHTML=""; detailIndex=-1; detailFromList=false;
+  syncDocTitle();
   document.body.style.overflow="";
   if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
 }
@@ -1465,7 +1498,7 @@ function routeDetail(){
   if(m && PROJECTS[+m[1]-1]){ openDetail(+m[1]-1); }
   else { closeDetail(); }
 }
-window.__refreshDetail=function(){ if(!detail.hidden&&detailIndex>=0) renderDetail(detailIndex); };
+window.__refreshDetail=function(){ if(!detail.hidden&&detailIndex>=0){ renderDetail(detailIndex); syncDocTitle(); } };
 grid.addEventListener("click",function(e){
   if(isEditMode()) return; /* 편집 모드에서는 편집 패널 우선 */
   var card=e.target.closest(".pcard"); if(!card) return;
@@ -1486,6 +1519,7 @@ document.addEventListener("keydown",function(e){
 render("all");
 routeDetail();
 function setFilter(f){
+  if(f!=="all") projectsExpanded=true;
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.f===f);});
   render(f);
   var tabsEl=document.getElementById("tabs"), on=tabsEl.querySelector(".tab.on");
@@ -1501,8 +1535,19 @@ document.getElementById("tabs").addEventListener("click",function(e){
   if(e.target.classList.contains("tab")) setFilter(e.target.dataset.f);
 });
 document.getElementById("psearch").addEventListener("input",function(){
+  if(this.value.trim()) projectsExpanded=true;
   var on=document.querySelector(".tab.on");
   render(on?on.dataset.f:"all");
+});
+document.getElementById("ptoggle").addEventListener("click",function(){
+  projectsExpanded=!projectsExpanded;
+  var on=document.querySelector(".tab.on");
+  render(on?on.dataset.f:"all");
+  if(!projectsExpanded){
+    requestAnimationFrame(function(){
+      document.getElementById("ptoggle").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  }
 });
 document.querySelectorAll("[data-catcard]").forEach(function(b){
   b.addEventListener("click",function(){ setFilter(b.dataset.catcard); requestAnimationFrame(function(){ document.getElementById("tabs").scrollIntoView({behavior:"smooth",block:"start"}); }); });
@@ -1568,12 +1613,27 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
 </script>
 
 <script>
-/* content.json 텍스트 오버라이드 (edit.html에서 수정) */
+/* content.json 텍스트 오버라이드 (edit.html에서 수정)
+   일반 방문은 배포 때만 올리는 고정 버전 URL을 써서 브라우저·CDN 캐시를 활용한다.
+   편집 모드는 항상 최신본을 받고, 편집 저장한 브라우저는 저장 후 10분간 1분 단위 새 URL로
+   배포 반영을 확인한 뒤 저장 시점 버전 URL로 고정한다. */
+var CONTENT_VERSION="2026-12-31-1";
 (function(){
-  fetch("content.json?v="+Date.now(),{cache:"no-store"}).then(function(r){
+  var contentUrl="content.json?v="+CONTENT_VERSION, contentOpts={};
+  try{
+    if(new URLSearchParams(location.search).get("edit")==="1"){
+      contentUrl+="&edit="+Date.now(); contentOpts={cache:"no-store"};
+    }else{
+      var savedContent=JSON.parse(localStorage.getItem("urbanHohContentVersion")||"null");
+      if(savedContent&&savedContent.base===CONTENT_VERSION&&savedContent.ts){
+        contentUrl+="&edit="+(Date.now()-savedContent.ts<10*60*1000?Math.floor(Date.now()/60000):savedContent.ts);
+      }
+    }
+  }catch(e){}
+  fetch(contentUrl,contentOpts).then(function(r){
     if(!r.ok) throw new Error(r.status); return r.json();
   }).then(function(c){
-    if(c["doc-title"]) document.title=c["doc-title"];
+    if(c["doc-title"]&&window.__setBaseDocTitle) window.__setBaseDocTitle(c["doc-title"]);
     document.querySelectorAll("[data-edit-id]").forEach(function(el){
       if(el.closest("[data-count]")) return; /* 통계 숫자는 카운트업이 관리 */
       var v=c[el.getAttribute("data-edit-id")];
@@ -1887,7 +1947,9 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
     }).then(function(r){
       if(r.status===409) throw new Error("다른 곳에서 먼저 수정됐어요. 새로고침 후 다시 시도하세요");
       if(!r.ok) throw new Error("저장 실패 ("+r.status+") — 토큰 권한을 확인하세요");
-      dirty=false; setMsg("저장 완료 — 약 1분 뒤 포트폴리오에 반영돼요");
+      dirty=false;
+      try{ localStorage.setItem("urbanHohContentVersion",JSON.stringify({base:window.CONTENT_VERSION||"2026-12-31-1",ts:Date.now()})); }catch(e){}
+      setMsg("저장 완료 — 약 1분 뒤 포트폴리오에 반영돼요");
     }).catch(function(e){ setMsg(e.message||"저장에 실패했어요"); })
     .then(function(){ btn.disabled=false; });
   };
