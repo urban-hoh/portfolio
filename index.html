@@ -585,6 +585,15 @@ section,.hero{scroll-margin-top:64px}
 .pdivider{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:16px 2px 2px;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--blue2)}
 .pdivider::after{content:"";flex:1;min-width:24px;height:1.5px;background:linear-gradient(90deg,var(--pale),transparent)}
 @media(max-width:640px){.pdivider{margin-top:10px;font-size:12px}}
+/* project search */
+.psearch{max-width:520px;margin:0 auto 16px}
+.psearch input{width:100%;box-sizing:border-box;padding:12px 18px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.psearch input::placeholder{color:var(--muted)}
+.psearch input:hover{border-color:var(--blue1)}
+.psearch input:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 4px rgba(79,195,247,.22)}
+.pempty{max-width:880px;margin:0 auto 8px;text-align:center;color:var(--muted);font-weight:600;padding:34px 16px}
+html[data-theme="dark"] .psearch input{background:#111f36;border-color:#2b4a73;color:var(--ink)}
+html[data-theme="dark"] .psearch input:focus{border-color:#8fc1f7;box-shadow:0 0 0 4px rgba(143,193,247,.18)}
 /* theme toggle + dark mode */
 body,header{transition:background-color .25s,color .25s,border-color .25s}
 .theme-toggle{margin-left:auto;margin-right:10px;width:40px;height:40px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--blue2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -812,6 +821,7 @@ html[data-theme="dark"] img[data-img-id="img-8"],html[data-theme="dark"] img[dat
       <button class="catcard t4 reveal" data-catcard="seminar"><h3 data-edit-id="projects-7">Seminar</h3><p data-edit-id="projects-8">세미나 발표나 대외활동 등 경험을 확장시키는 프로젝트를 다룹니다.</p><span class="ccount" data-edit-id="projects-9">기록 6개 보기 →</span></button>
       <button class="catcard t3 reveal" data-catcard="insight"><h3 data-edit-id="projects-10">Publication &amp; Insight</h3><p data-edit-id="projects-11">논문과 각종 보고서를 통해 이론적 함의와 활용안을 제시하는 프로젝트를 다룹니다.</p><span class="ccount" data-edit-id="projects-12">기록 6개 보기 →</span></button>
     </div>
+    <div class="psearch"><input type="search" id="psearch" placeholder="프로젝트 제목·설명 검색" aria-label="프로젝트 제목·설명 검색" autocomplete="off"></div>
     <div class="tabswrap" id="tabswrap"><div class="tabs" id="tabs">
       <button class="tab on" data-f="all" data-edit-id="projects-13">전체</button>
       <button class="tab" data-f="action" data-edit-id="projects-14">Action &amp; Design</button>
@@ -819,6 +829,7 @@ html[data-theme="dark"] img[data-img-id="img-8"],html[data-theme="dark"] img[dat
       <button class="tab" data-f="insight" data-edit-id="projects-16">Publication &amp; Insight</button>
     </div></div>
     <div class="grid" id="pgrid"></div>
+    <div class="pempty" id="pempty" hidden>검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</div>
 
     <h3 class="subhead"><span data-edit-id="projects-17">Other Experiences </span><span style="font-size:15px;color:var(--muted);font-weight:600" data-edit-id="projects-62">기타 경험</span></h3>
     <p class="exp-intro"><span data-edit-id="projects-83">사람을 이끄는 </span><strong data-edit-id="projects-84">리더십</strong><span data-edit-id="projects-85">과 행사를 기획·총괄하는 </span><strong data-edit-id="projects-86">추진력</strong><span data-edit-id="projects-87">을 다양한 현장에서 증명해왔습니다.</span></p>
@@ -878,7 +889,7 @@ html[data-theme="dark"] img[data-img-id="img-8"],html[data-theme="dark"] img[dat
       <div>
         <h4 data-edit-id="footer-2">urban_hoh</h4>
         <a href="#home" data-edit-id="footer-3">Home</a><a href="#introduce" data-edit-id="footer-4">Introduce</a>
-        <a href="#projects" data-edit-id="footer-5">Projects</a><a href="#contacts" data-edit-id="footer-6">Contacts</a>
+        <a href="#awards" data-edit-id="footer-19">Awards</a><a href="#projects" data-edit-id="footer-5">Projects</a><a href="#contacts" data-edit-id="footer-6">Contacts</a>
       </div>
       <div>
         <h4 data-edit-id="footer-7">Projects</h4>
@@ -1268,11 +1279,15 @@ document.addEventListener("click",function(e){
   }else if(img.src){ openLightbox(img.src,img.alt); }
 });
 function render(filter){
-  var prevCat = null;
+  var prevCat = null, visible = 0;
+  var searchEl = document.getElementById("psearch");
+  var terms = (searchEl ? searchEl.value : "").trim().toLowerCase().split(/\s+/).filter(Boolean);
   grid.innerHTML = PROJECTS.map(function(p,i){
-    var show = filter==="all" || p.c===filter;
+    var hay = ((p.title||"")+" "+(p.desc||"")).toLowerCase();
+    var show = (filter==="all" || p.c===filter) && terms.every(function(t){ return hay.indexOf(t)!==-1; });
+    if(show) visible++;
     var divider = "";
-    if(filter==="all" && p.c!==prevCat){
+    if(show && filter==="all" && p.c!==prevCat){
       divider = '<div class="pdivider" aria-hidden="true"><span>'+CATNAME[p.c]+'</span></div>';
       prevCat = p.c;
     }
@@ -1283,6 +1298,8 @@ function render(filter){
       + (p.award?'<div class="award">'+esc(p.award)+'</div>':'')
       + '<span class="more">'+esc(UI.more)+'</span></div></article>';
   }).join("");
+  var emptyEl = document.getElementById("pempty");
+  if(emptyEl) emptyEl.hidden = visible!==0;
   watchImgs(grid);
 }
 /* project detail page (hash routing: #project-N) */
@@ -1482,6 +1499,10 @@ function setFilter(f){
 }
 document.getElementById("tabs").addEventListener("click",function(e){
   if(e.target.classList.contains("tab")) setFilter(e.target.dataset.f);
+});
+document.getElementById("psearch").addEventListener("input",function(){
+  var on=document.querySelector(".tab.on");
+  render(on?on.dataset.f:"all");
 });
 document.querySelectorAll("[data-catcard]").forEach(function(b){
   b.addEventListener("click",function(){ setFilter(b.dataset.catcard); requestAnimationFrame(function(){ document.getElementById("tabs").scrollIntoView({behavior:"smooth",block:"start"}); }); });
