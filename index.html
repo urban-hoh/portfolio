@@ -899,19 +899,20 @@ html[data-theme="dark"] img[data-img-id="img-8"],html[data-theme="dark"] img[dat
     <div class="kicker" data-edit-id="projects-1">PROJECTS</div>
     <h2 class="title"><span data-edit-id="projects-2">프로젝트 </span><span class="hl" data-edit-id="projects-3">아카이브</span></h2>
     <div class="catcards">
-      <button class="catcard t1 reveal" data-catcard="action"><h3 data-edit-id="projects-4">Action &amp; Design</h3><p data-edit-id="projects-5">공모전이나 실무 중심의 공간 기획, 비주얼 중심 프로젝트, 디자인 등을 다룹니다.</p><span class="ccount" data-edit-id="projects-6">프로젝트 8개 보기 →</span></button>
-      <button class="catcard t4 reveal" data-catcard="seminar"><h3 data-edit-id="projects-7">Seminar</h3><p data-edit-id="projects-8">세미나 발표나 대외활동 등 경험을 확장시키는 프로젝트를 다룹니다.</p><span class="ccount" data-edit-id="projects-9">기록 6개 보기 →</span></button>
-      <button class="catcard t3 reveal" data-catcard="insight"><h3 data-edit-id="projects-10">Publication &amp; Insight</h3><p data-edit-id="projects-11">논문과 각종 보고서를 통해 이론적 함의와 활용안을 제시하는 프로젝트를 다룹니다.</p><span class="ccount" data-edit-id="projects-12">기록 6개 보기 →</span></button>
+      <button class="catcard t1 reveal" data-catcard="action"><h3 data-edit-id="projects-4">디자인</h3><p data-edit-id="projects-5">공모전이나 실무 중심의 공간 기획, 비주얼 중심 프로젝트, 디자인 등을 다룹니다.</p><span class="ccount" data-edit-id="projects-6">프로젝트 8개 보기 →</span></button>
+      <button class="catcard t4 reveal" data-catcard="seminar"><h3 data-edit-id="projects-7">세미나</h3><p data-edit-id="projects-8">세미나 발표나 대외활동 등 경험을 확장시키는 프로젝트를 다룹니다.</p><span class="ccount" data-edit-id="projects-9">기록 6개 보기 →</span></button>
+      <button class="catcard t3 reveal" data-catcard="insight"><h3 data-edit-id="projects-10">출판</h3><p data-edit-id="projects-11">논문과 각종 보고서를 통해 이론적 함의와 활용안을 제시하는 프로젝트를 다룹니다.</p><span class="ccount" data-edit-id="projects-12">기록 6개 보기 →</span></button>
     </div>
     <div class="psearch"><input type="search" id="psearch" placeholder="프로젝트 제목·설명 검색" aria-label="프로젝트 제목·설명 검색" autocomplete="off"></div>
     <div class="tabswrap" id="tabswrap"><div class="tabs" id="tabs">
-      <button class="tab on" data-f="all" data-edit-id="projects-13">전체</button>
-      <button class="tab" data-f="action" data-edit-id="projects-14">Action &amp; Design</button>
-      <button class="tab" data-f="seminar" data-edit-id="projects-15">Seminar</button>
-      <button class="tab" data-f="insight" data-edit-id="projects-16">Publication &amp; Insight</button>
+      <button class="tab on" data-f="featured" data-edit-id="projects-88">대표</button>
+      <button class="tab" data-f="all" data-edit-id="projects-13">전체</button>
+      <button class="tab" data-f="action" data-edit-id="projects-14">디자인</button>
+      <button class="tab" data-f="seminar" data-edit-id="projects-15">세미나</button>
+      <button class="tab" data-f="insight" data-edit-id="projects-16">출판</button>
     </div></div>
     <div class="grid" id="pgrid"></div>
-    <div class="ptogglewrap" id="ptogglewrap"><button class="ptoggle" id="ptoggle" type="button" aria-expanded="false" aria-controls="pgrid">프로젝트 17개 더 보기</button></div>
+    <div class="ptogglewrap" id="ptogglewrap"><button class="ptoggle" id="ptoggle" type="button" aria-expanded="false" aria-controls="pgrid">프로젝트 16개 더 보기</button></div>
     <div class="pempty" id="pempty" hidden>검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</div>
 
     <h3 class="subhead"><span data-edit-id="projects-17">Other Experiences </span><span style="font-size:15px;color:var(--muted);font-weight:600" data-edit-id="projects-62">기타 경험</span></h3>
@@ -976,9 +977,9 @@ html[data-theme="dark"] img[data-img-id="img-8"],html[data-theme="dark"] img[dat
       </div>
       <div>
         <h4 data-edit-id="footer-7">Projects</h4>
-        <a href="#projects" data-goto="action" data-edit-id="footer-8">Action &amp; Design</a>
-        <a href="#projects" data-goto="seminar" data-edit-id="footer-9">Seminar</a>
-        <a href="#projects" data-goto="insight" data-edit-id="footer-10">Publication &amp; Insight</a>
+        <a href="#projects" data-goto="action" data-edit-id="footer-8">디자인</a>
+        <a href="#projects" data-goto="seminar" data-edit-id="footer-9">세미나</a>
+        <a href="#projects" data-goto="insight" data-edit-id="footer-10">출판</a>
       </div>
       <div>
         <h4 data-edit-id="footer-11">Featured</h4>
@@ -1290,7 +1291,7 @@ var PROJECTS = [
   "img": "img:img/thumb20-cover.txt@1200x900"
  }
 ];
-var CATNAME = {action:"ACTION & DESIGN", seminar:"SEMINAR", insight:"PUBLICATION & INSIGHT"};
+var CATNAME = {action:"디자인", seminar:"세미나", insight:"출판"};
 var grid = document.getElementById("pgrid");
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function tagChips(p,pi){return (p.tags||[]).map(function(t,j){
@@ -1362,21 +1363,22 @@ document.addEventListener("click",function(e){
     fetchImg(img.dataset.imgfile).then(function(src){openLightbox(src,img.alt);});
   }else if(img.src){ openLightbox(img.src,img.alt); }
 });
-var FEATURED_PROJECTS=[14,0,11]; /* 15번 논문 · 1번 학술제 · 12번 EcoFlow */
-var projectsExpanded=false;
+var FEATURED_PROJECTS=[14,0,15,11]; /* 15번 논문 · 1번 학술제 · 16번 간토 보고서 · 12번 EcoFlow */
 function render(filter){
   var prevCat = null, visible = 0;
   var searchEl = document.getElementById("psearch");
   var terms = (searchEl ? searchEl.value : "").trim().toLowerCase().split(/\s+/).filter(Boolean);
-  var collapsed = filter==="all" && terms.length===0 && !projectsExpanded && !isEditMode();
-  var order = collapsed ? FEATURED_PROJECTS.slice() : PROJECTS.map(function(_,i){ return i; });
+  /* 대표 탭(검색 없음): 대표 4개만. 대표 탭에서 검색하면 전체에서 찾는다(기존 검색 동작 유지) */
+  var featuredOnly = filter==="featured" && terms.length===0;
+  var order = featuredOnly ? FEATURED_PROJECTS.slice() : PROJECTS.map(function(_,i){ return i; });
   grid.innerHTML = order.map(function(i){
     var p = PROJECTS[i];
     var hay = ((p.title||"")+" "+(p.desc||"")).toLowerCase();
-    var show = collapsed || ((filter==="all" || p.c===filter) && terms.every(function(t){ return hay.indexOf(t)!==-1; }));
+    var inFilter = filter==="all" || filter==="featured" || p.c===filter;
+    var show = featuredOnly || (inFilter && terms.every(function(t){ return hay.indexOf(t)!==-1; }));
     if(show) visible++;
     var divider = "";
-    if(show && !collapsed && filter==="all" && p.c!==prevCat){
+    if(show && !featuredOnly && (filter==="all" || (filter==="featured" && terms.length>0)) && p.c!==prevCat){
       divider = '<div class="pdivider" aria-hidden="true"><span>'+CATNAME[p.c]+'</span></div>';
       prevCat = p.c;
     }
@@ -1391,9 +1393,10 @@ function render(filter){
   if(emptyEl) emptyEl.hidden = visible!==0;
   var toggleWrap = document.getElementById("ptogglewrap"), toggle = document.getElementById("ptoggle");
   if(toggleWrap && toggle){
-    toggleWrap.hidden = !(filter==="all" && terms.length===0 && !isEditMode());
-    toggle.textContent = projectsExpanded ? "프로젝트 접기" : "프로젝트 "+(PROJECTS.length-FEATURED_PROJECTS.length)+"개 더 보기";
-    toggle.setAttribute("aria-expanded", projectsExpanded ? "true" : "false");
+    /* 펼치기 버튼은 대표 탭에서 전체 탭으로 가는 역할 */
+    toggleWrap.hidden = !(filter==="featured" && terms.length===0 && !isEditMode());
+    toggle.textContent = "프로젝트 "+(PROJECTS.length-FEATURED_PROJECTS.length)+"개 더 보기";
+    toggle.setAttribute("aria-expanded", "false");
   }
   watchImgs(grid);
 }
@@ -1590,10 +1593,10 @@ window.addEventListener("hashchange",routeDetail);
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&!detail.hidden) goBackToList();
 });
-render("all");
+if(isEditMode()){ document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.f==="all");}); render("all"); }
+else render("featured");
 routeDetail();
 function setFilter(f){
-  if(f!=="all") projectsExpanded=true;
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.f===f);});
   render(f);
   var tabsEl=document.getElementById("tabs"), on=tabsEl.querySelector(".tab.on");
@@ -1609,19 +1612,11 @@ document.getElementById("tabs").addEventListener("click",function(e){
   if(e.target.classList.contains("tab")) setFilter(e.target.dataset.f);
 });
 document.getElementById("psearch").addEventListener("input",function(){
-  if(this.value.trim()) projectsExpanded=true;
   var on=document.querySelector(".tab.on");
-  render(on?on.dataset.f:"all");
+  render(on?on.dataset.f:"featured");
 });
 document.getElementById("ptoggle").addEventListener("click",function(){
-  projectsExpanded=!projectsExpanded;
-  var on=document.querySelector(".tab.on");
-  render(on?on.dataset.f:"all");
-  if(!projectsExpanded){
-    requestAnimationFrame(function(){
-      document.getElementById("ptoggle").scrollIntoView({behavior:"smooth",block:"center"});
-    });
-  }
+  setFilter("all");
 });
 document.querySelectorAll("[data-catcard]").forEach(function(b){
   b.addEventListener("click",function(){ setFilter(b.dataset.catcard); requestAnimationFrame(function(){ document.getElementById("tabs").scrollIntoView({behavior:"smooth",block:"start"}); }); });
@@ -1746,7 +1741,7 @@ var CONTENT_VERSION="2026-12-31-1";
     if(window.__refreshDetail) window.__refreshDetail();
     if(needRender){
       var on=document.querySelector(".tab.on");
-      render(on?on.dataset.f:"all");
+      render(on?on.dataset.f:"featured");
     }
   }).catch(function(){ /* content.json 없으면 기본 텍스트 유지 */ });
 })();
@@ -1987,7 +1982,7 @@ var CONTENT_VERSION="2026-12-31-1";
     if(ppImg){ PROJECTS[i].img=ppImg; o.img=ppImg; }
     changes.projects[i]=o;
     var on=document.querySelector(".tab.on");
-    render(on?on.dataset.f:"all");
+    render(on?on.dataset.f:"featured");
     panel.style.display="none"; markDirty();
   };
 
