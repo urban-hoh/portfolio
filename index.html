@@ -789,7 +789,7 @@ html[data-theme="dark"] .theme-toggle:hover{background:linear-gradient(135deg,#1
       <a class="gbtn" href="#contacts"><span data-edit-id="home-14">문의하기 </span><span class="arr" data-edit-id="home-15">→</span></a>
     </div>
     <div class="stats">
-      <div class="stat"><b data-count="70"><span data-edit-id="home-22">0</span></b><span data-edit-id="home-23">도시답사 기록</span></div>
+      <div class="stat"><b data-count="79"><span data-edit-id="home-22">0</span></b><span data-edit-id="home-23">도시답사 기록</span></div>
       <div class="stat"><b data-count="20"><span data-edit-id="home-18">0</span></b><span data-edit-id="home-19">프로젝트 · 활동 기록</span></div>
       <div class="stat"><b data-count="6"><span data-edit-id="home-16">0</span></b><span data-edit-id="home-17">수상 경력</span></div>
     </div>
@@ -838,8 +838,8 @@ html[data-theme="dark"] .theme-toggle:hover{background:linear-gradient(135deg,#1
         <h3 style="font-size:24px;margin-top:6px" data-edit-id="introduce-156">걸어서 읽은 도시, 지도로 다시 읽기</h3>
         <p data-edit-id="introduce-157">인스타그램 @urban_hoh에 쌓아온 도시답사 기록을 웹지도로 옮겼습니다. 신도시, 교통·역세권 개발, 수변도시, 스마트시티·Urban AI, 도시정비•재생, 도시 장소성 등 카테고리별로 답사 장소를 탐색하고, 각 기록에서 원 게시글로 바로 이동할 수 있습니다.</p>
         <div class="mapstats">
-          <div><b data-edit-id="introduce-158">56</b><span data-edit-id="introduce-159">답사 장소</span></div>
-          <div><b data-edit-id="introduce-160">70</b><span data-edit-id="introduce-161">답사 기록</span></div>
+          <div><b data-edit-id="introduce-158">60</b><span data-edit-id="introduce-159">답사 장소</span></div>
+          <div><b data-edit-id="introduce-160">79</b><span data-edit-id="introduce-161">답사 기록</span></div>
         </div>
         <a class="gbtn" href="https://urban-hoh.github.io/urban-hoh-map/" target="_blank" rel="noopener"><span data-edit-id="introduce-164">답사 지도 열기</span><span class="arr" data-edit-id="introduce-165">→</span></a>
       </div>
@@ -1721,7 +1721,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ if(io) io.observe(el)
    일반 방문은 배포 때만 올리는 고정 버전 URL을 써서 브라우저·CDN 캐시를 활용한다.
    편집 모드는 항상 최신본을 받고, 편집 저장한 브라우저는 저장 후 10분간 1분 단위 새 URL로
    배포 반영을 확인한 뒤 저장 시점 버전 URL로 고정한다. */
-var CONTENT_VERSION="2027-01-01-1";
+var CONTENT_VERSION="2027-01-02-1";
 (function(){
   var contentUrl="content.json?v="+CONTENT_VERSION, contentOpts={};
   try{
@@ -2052,7 +2052,7 @@ var CONTENT_VERSION="2027-01-01-1";
       if(r.status===409) throw new Error("다른 곳에서 먼저 수정됐어요. 새로고침 후 다시 시도하세요");
       if(!r.ok) throw new Error("저장 실패 ("+r.status+") — 토큰 권한을 확인하세요");
       dirty=false;
-      try{ localStorage.setItem("urbanHohContentVersion",JSON.stringify({base:window.CONTENT_VERSION||"2027-01-01-1",ts:Date.now()})); }catch(e){}
+      try{ localStorage.setItem("urbanHohContentVersion",JSON.stringify({base:window.CONTENT_VERSION||"2027-01-02-1",ts:Date.now()})); }catch(e){}
       setMsg("저장 완료 — 약 1분 뒤 포트폴리오에 반영돼요");
     }).catch(function(e){ setMsg(e.message||"저장에 실패했어요"); })
     .then(function(){ btn.disabled=false; });
